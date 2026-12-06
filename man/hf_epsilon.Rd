@@ -6,11 +6,6 @@
 \usage{
 hf_epsilon(Sigma, n)
 }
-\arguments{
-\item{Sigma}{}
-
-\item{n}{}
-}
 \description{
 Calculates the Huynh-Feldt epsilon-tilde factor for correcting sphericity.
 This appeared in Huynh & Feldt (1976).

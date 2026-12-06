@@ -29,12 +29,12 @@ Returns \strong{Type I}, \strong{II}, or \strong{III} sums-of-squares for an \co
 \itemize{
 \item \strong{Computation pathway}
 \describe{
-\item{Type I}{Calculated by applying \code{\link[broom:reexports]{broom::tidy()}} directly to the
+\item{Type I}{Calculated by applying \code{\link[broom:tidy]{broom::tidy()}} directly to the
 fitted model object (\code{aov} or \code{lm}), which reproduces the sequential
 sums-of-squares from \code{stats::anova()}.}
 \item{Type II & III}{Calculated with \code{\link[car:Anova]{car::Anova()}}—using
 \code{type = 'II'} or \code{type = 'III'}—and the resulting object is then converted
-to a tibble via \code{\link[broom:reexports]{broom::tidy()}}.}
+to a tibble via \code{\link[broom:tidy]{broom::tidy()}}.}
 }
 }
 }

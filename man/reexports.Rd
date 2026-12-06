@@ -26,26 +26,26 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{afex}{\code{\link[afex]{aov_car}}, \code{\link[afex]{nice}}}
+  \item{afex}{\code{\link[afex:aov_car]{aov_car()}}, \code{\link[afex:nice]{nice()}}}
 
-  \item{broom}{\code{\link[broom:reexports]{augment}}, \code{\link[broom:reexports]{glance}}, \code{\link[broom:reexports]{tidy}}}
+  \item{broom}{\code{\link[broom:augment]{augment}}, \code{\link[broom:glance]{glance}}, \code{\link[broom:tidy]{tidy}}}
 
-  \item{car}{\code{\link[car]{leveneTest}}}
+  \item{car}{\code{\link[car:leveneTest]{leveneTest()}}}
 
-  \item{effectsize}{\code{\link[effectsize]{cohens_d}}, \code{\link[effectsize:cohens_d]{hedges_g}}}
+  \item{effectsize}{\code{\link[effectsize:cohens_d]{cohens_d()}}, \code{\link[effectsize:hedges_g]{hedges_g()}}}
 
-  \item{emmeans}{\code{\link[emmeans]{emmeans}}}
+  \item{emmeans}{\code{\link[emmeans:emmeans]{emmeans()}}}
 
-  \item{lmerTest}{\code{\link[lmerTest]{lmer}}}
+  \item{lmerTest}{\code{\link[lmerTest:lmer]{lmer()}}}
 
-  \item{MASS}{\code{\link[MASS]{glm.nb}}, \code{\link[MASS]{polr}}}
+  \item{MASS}{\code{\link[MASS:glm.nb]{glm.nb()}}, \code{\link[MASS:polr]{polr()}}}
 
-  \item{moments}{\code{\link[moments]{skewness}}}
+  \item{moments}{\code{\link[moments:skewness]{skewness()}}}
 
-  \item{nnet}{\code{\link[nnet]{multinom}}}
+  \item{nnet}{\code{\link[nnet:multinom]{multinom()}}}
 
-  \item{pscl}{\code{\link[pscl]{zeroinfl}}}
+  \item{pscl}{\code{\link[pscl:zeroinfl]{zeroinfl()}}}
 
-  \item{skimr}{\code{\link[skimr]{skim}}}
+  \item{skimr}{\code{\link[skimr:skim]{skim()}}}
 }}
 

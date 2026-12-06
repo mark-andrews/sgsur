@@ -39,7 +39,7 @@ The call aborts with an informative error when
 
 \itemize{
 \item \code{\link[=system.file]{system.file()}} for locating files inside installed packages.
-\item \code{\link[base:files]{base::file.copy()}} which does the low-level transfer.
+\item \code{\link[base:file.copy]{base::file.copy()}} which does the low-level transfer.
 }
 }
 

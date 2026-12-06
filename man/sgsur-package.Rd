@@ -11,5 +11,10 @@ Tools and datasets that are used in the textbook "A Student's Guide to Statistic
 \author{
 \strong{Maintainer}: Mark Andrews \email{mark.andrews@ntu.ac.uk}
 
+Authors:
+\itemize{
+  \item Mark Andrews \email{mark.andrews@ntu.ac.uk}
+}
+
 }
 \keyword{internal}
