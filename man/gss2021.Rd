@@ -9,7 +9,7 @@ A tibble with 2444 rows and 10 variables:
 \describe{
 \item{\code{income}}{\code{double}. Respondent’s \emph{personal} earnings in
 \strong{constant 1986 US dollars} (variable \code{REALRINC} in the
-original GSS). Zero and negative values were
+original GSS). Respondents with no recorded value were
 dropped.}
 \item{\code{lincome}}{\code{double}. \code{log10(income)} – a log-scaled
 version that is closer to normal and is the recommended dependent
@@ -26,7 +26,7 @@ labels (\code{MARITAL}).}
 \item{\code{hours}}{\code{double}. Usual weekly hours of work
 (\code{HRS1}); missing when not working.}
 \item{\code{prestige}}{\code{double}. Occupational prestige score
-(\code{PRESTG10}; range 16–86).}
+(\code{PRESTG10}; range 16–80).}
 \item{\code{childs}}{\code{double}. Number of children ever had
 (\code{CHILDS}).}
 \item{\code{fulltime}}{\code{factor} with levels \code{"Full-time"},
@@ -46,14 +46,16 @@ gss2021
 \description{
 A tibble drawn from the 2021 cross-section of the US
 General Social Survey (GSS). The data frame keeps just a few variables that
-are useful for investing predictors of personal earnings (\code{income}).
+are useful for investigating predictors of personal earnings (\code{income}).
 }
 \details{
 \itemize{
-\item Only respondents with non-missing \code{income}, \code{degree},
-\code{sex}, and \code{age} are kept.
+\item Only respondents with non-missing \code{income} and \code{degree},
+and with \code{sex} recorded as male or female, are kept.
+Other variables, including \code{age}, may contain missing values.
 \item The original “dbl + lbl” (labelled) SPSS columns were converted
-to plain numerics or factors with \code{haven::as_factor()}.
+to factors (\code{degree}, \code{sex}, \code{marital},
+\code{fulltime}) or to plain numerics (all others).
 \item Constant-dollar scaling means you can compare earnings across
 survey years if you wish; for interpretations in 2021 dollars
 multiply by \eqn{270.97 / 109.6 \approx 2.47} (CPI-U ratio).
@@ -68,7 +70,8 @@ summary(aov(lincome ~ sex * degree, data = gss2021))
 summary(aov(lincome ~ sex * degree + age, data = gss2021))
 }
 \references{
-Smith, Tom W., Peter V. Marsden, Michael Hout, and Jibum Kim. 2022.
-\emph{General Social Survey, 1972–2021}. NORC at the University of Chicago.
+Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and
+Morgan, Stephen L. \emph{General Social Survey 1972–2024}. Machine-readable
+data file. NORC at the University of Chicago.
 }
 \keyword{datasets}

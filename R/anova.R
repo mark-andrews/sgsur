@@ -7,8 +7,6 @@
 #'
 #' @return The epsilon-hat sphericity correction factor.
 #' @export
-#'
-#' @examples
 gg_epsilon <- function(Sigma){
   
   K <- nrow(Sigma)
@@ -31,13 +29,11 @@ gg_epsilon <- function(Sigma){
 #' Calculates the Huynh-Feldt epsilon-tilde factor for correcting sphericity.
 #' This appeared in Huynh & Feldt (1976).
 #'
-#' @param Sigma 
-#' @param n 
+#' @param Sigma A sample covariance matrix.
+#' @param n The number of subjects.
 #'
-#' @return
+#' @return The epsilon-tilde sphericity correction factor.
 #' @export
-#'
-#' @examples
 hf_epsilon <- function(Sigma, n){
   
   k <- nrow(Sigma)
@@ -61,7 +57,9 @@ hf_epsilon <- function(Sigma, n){
 #' @param table_only If TRUE (default), only a data-frame of F-tests is
 #'   returned. If FALSE, a list with each `aov_car` model is returned.
 #'
-#' @return A list of `afex::afex_aov` objects
+#' @return If `table_only = TRUE`, a tibble of the F-tests, with one row per
+#'   level of `by`. If `table_only = FALSE`, a named list of `afex::afex_aov`
+#'   objects.
 #' @export
 #'
 #' @examples

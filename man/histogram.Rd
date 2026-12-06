@@ -29,7 +29,7 @@ the values of the \code{by} variable.}
 
 \item{position}{If the \code{by} variable is provided, there are three ways these
 multiple histograms can be positioned: stacked (\code{position = 'stack'}), side
-by side (\code{position = 'dodge'}), superimposed (\verb{position = identity'}).}
+by side (\code{position = 'dodge'}), superimposed (\code{position = 'identity'}).}
 
 \item{facet}{A character string or character vector. If provided, we
 \code{facet_wrap} (by default) the histogram by the variables. This is

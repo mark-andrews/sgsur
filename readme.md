@@ -1,1 +1,1 @@
-An R package to accompany the *Introduction to Statistics and Data Science Using R* textbook by Andrews & Justice (forthcoming), SAGE.
+An R package to accompany the textbook *A Student's Guide to Statistics Using R* by Mark Andrews & Lucy V. Justice (2026), SAGE.

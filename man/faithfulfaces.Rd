@@ -18,13 +18,13 @@ A data frame with 170 observations on the following 7 variables.
 }
 \source{
 This data set was taken from the
-\href{https://cran.r-project.org/package=Stat2Data}{\code{Stats2Data}
-R package}. From the description in that package, the original is based on
-G. Rhodes et al. (2012), "Women can judge sexual unfaithfulness from
-unfamiliar men's faces," Biology Letters, November 2012. All of the 68
-raters were heterosexual Caucasians, as were the 170 persons who were
-rated. (We have deleted 3 subjects with missing values and 16 subjects who
-were over age 35.)
+\href{https://cran.r-project.org/package=Stat2Data}{\code{Stat2Data}
+R package}, where it is named \code{FaithfulFaces}. From the description in
+that package, the original is based on G. Rhodes et al. (2012), "Women can
+judge sexual unfaithfulness from unfamiliar men's faces," Biology Letters,
+November 2012. All of the 68 raters were heterosexual Caucasians, as were
+the 170 persons who were rated. The \code{Stat2Data} authors deleted 3 subjects
+with missing values and 16 subjects who were over age 35.
 }
 \usage{
 faithfulfaces

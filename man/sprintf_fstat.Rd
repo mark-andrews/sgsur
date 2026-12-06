@@ -14,7 +14,7 @@ to show for the F statistic.}
 }
 \value{
 A length-one character vector like
-\code{"F(4, 72) = 3.52, p = .011"}.
+\code{"F(4, 72) = 3.52, p = 0.011"}.
 }
 \description{
 Produce an APA-style string containing the F statistic,

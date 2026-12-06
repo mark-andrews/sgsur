@@ -2,7 +2,7 @@
 % Please edit documentation in R/urns.R
 \name{binomial_posterior_hpd}
 \alias{binomial_posterior_hpd}
-\title{The high posterior density interval in a binomial problem with Beta prior.}
+\title{The highest posterior density interval in a binomial problem with Beta prior.}
 \usage{
 binomial_posterior_hpd(
   sample_size,
@@ -13,20 +13,22 @@ binomial_posterior_hpd(
 )
 }
 \arguments{
+\item{sample_size}{Number of trials}
+
+\item{observed}{Number of successes}
+
 \item{alpha}{First shape parameter of the Beta prior distribution.}
 
 \item{beta}{Second shape parameter of the Beta prior distribution.}
 
-\item{m}{Number of successes}
-
-\item{n}{Number of trials}
+\item{level}{Amount of mass in the HPD interval.}
 }
 \value{
 A vector with lower and upper bound of the HPD interval.
 }
 \description{
-The high posterior density interval in a binomial problem with Beta prior.
+The highest posterior density interval in a binomial problem with Beta prior.
 }
 \examples{
-binomial_posterior_hpd(172, 1300)
+binomial_posterior_hpd(1300, 172)
 }

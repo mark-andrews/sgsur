@@ -25,9 +25,9 @@ Given a set of values assumed to sampled independently from a normal
 distribution, calculate the confidence interval of the distribution's mean.
 }
 \details{
-The standard deviation of the normal distribution can assumed to be known to
-have the value of the sample standard deviation. If so, the confidence
-interval is calculated assuming a normal sampling distribution.
+If the standard deviation of the normal distribution is assumed to be known,
+its value is given by \code{sigma}, and the confidence interval is calculated
+assuming a normal sampling distribution.
 
 If the standard deviation is not assumed to be known, the confidence interval
 is calculated using the t-distribution.

@@ -18,6 +18,14 @@ binomial_confint(sample_size, observed, level = 0.95)
 \item{observed}{The observed number of successes in the sample.}
 
 \item{hypothesis}{The hypothesized probability parameter.}
+
+\item{level}{The confidence level of the interval.}
+}
+\value{
+For \code{binomial_pvalue()} and \code{binomial_svalue()}, a named numeric
+vector with one p-value (or s-value) per hypothesized value. For
+\code{binomial_confint()}, a numeric vector with the lower and upper bounds of
+the confidence interval.
 }
 \description{
 Assuming that we have observed a certain number of successes from a binomial

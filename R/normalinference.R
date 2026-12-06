@@ -48,8 +48,9 @@ t_interval <- function(nu = 1, probability = 0.95) {
 #' Given a set of values assumed to sampled independently from a normal distribution,
 #' calculate the p-value for any hypothetical value of the distribution's mean.
 #'
-#' The standard deviation of the normal distribution can assumed to be known to have the value of the sample standard deviation.
-#' If so, the p-value is calculated assuming a normal sampling distribution.
+#' If the standard deviation of the normal distribution is assumed to be known,
+#' its value is given by `sigma`, and the p-value is calculated assuming a
+#' normal sampling distribution.
 #'
 #' If the standard deviation is not assumed to be known, the p-value is calculated using the t-distribution.
 #'
@@ -103,7 +104,7 @@ normal_inference_pvalue <- function(y, mu, data, sigma = NULL, na.rm = TRUE, ver
 #' @param lower_bound (numeric) The lower boundary of the interval
 #' @param upper_bound (numeric) The upper boundary of the interval
 #' @param mean (numeric) The mean of the normal distribution
-#' @param sd (numeric) The standard deviaion of the normal distribution
+#' @param sd (numeric) The standard deviation of the normal distribution
 #'
 #' @return (numeric) The probability of being between the lower bound and upper
 #'   bound in a normally distributed random variable whose mean and standard
@@ -126,8 +127,8 @@ normal_auc <- function(lower_bound = -Inf, upper_bound = Inf, mean = 0, sd = 1) 
 #'   This is usually, but not necessarily, an integer.
 #'
 #' @return (numeric) The probability of being between the lower bound and upper
-#'   bound in a t distributed random variable whose mean and standard
-#'   deviation are those specified.
+#'   bound in a random variable with a standard t-distribution with `nu`
+#'   degrees of freedom.
 #' @export
 #'
 #' @examples
@@ -144,9 +145,9 @@ t_auc <- function(lower_bound = -Inf, upper_bound = Inf, nu = 1) {
 #' Given a set of values assumed to sampled independently from a normal
 #' distribution, calculate the confidence interval of the distribution's mean.
 #'
-#' The standard deviation of the normal distribution can assumed to be known to
-#' have the value of the sample standard deviation. If so, the confidence
-#' interval is calculated assuming a normal sampling distribution.
+#' If the standard deviation of the normal distribution is assumed to be known,
+#' its value is given by `sigma`, and the confidence interval is calculated
+#' assuming a normal sampling distribution.
 #'
 #' If the standard deviation is not assumed to be known, the confidence interval
 #' is calculated using the t-distribution.
@@ -190,8 +191,8 @@ normal_inference_confint <- function(y, data, level = 0.95, sigma = NULL, na.rm 
 #' calculated. The z-scores of the values of the variable are then plotted
 #' against their corresponding z-scores in the standard normal.
 #'
-#' @param var The variable to be compared to the
-#' @param data The data frame contain the variable
+#' @param var The variable to be compared to the normal distribution.
+#' @param data The data frame containing the variable.
 #'
 #' @return A ggplot object
 #' @export

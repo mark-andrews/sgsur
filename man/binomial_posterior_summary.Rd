@@ -7,20 +7,21 @@
 binomial_posterior_summary(sample_size, observed, alpha = 1, beta = 1)
 }
 \arguments{
+\item{sample_size}{Number of trials}
+
+\item{observed}{Number of successes}
+
 \item{alpha}{First shape parameter of the Beta prior}
 
 \item{beta}{Second shape parameter of the Beta prior}
-
-\item{n}{Number of trials}
-
-\item{m}{Number of successes}
 }
 \value{
-A list with summary statistics of the posterior distribution
+A named numeric vector with the mean (\code{mean}) and standard
+deviation (\code{sd}) of the posterior distribution.
 }
 \description{
 Summary stats of posterior distribution of binomial model with Beta prior
 }
 \examples{
-binomial_posterior_summary(3, 5)
+binomial_posterior_summary(5, 3)
 }

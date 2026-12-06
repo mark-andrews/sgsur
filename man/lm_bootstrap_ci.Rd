@@ -18,8 +18,9 @@ lm_bootstrap_ci(model, reps = 10000, level = 0.95, sigma = FALSE, seed = NULL)
 \item{seed}{Optional integer for reproducibility.}
 }
 \value{
-A tibble with rows for each coefficient and for \code{sigma},
-columns: \code{term}, \code{estimate}, \code{lower}, \code{upper}.
+A tibble with a row for each coefficient and, if
+\code{sigma = TRUE}, a row for \code{sigma}, with columns
+\code{term}, \code{estimate}, \code{lower}, \code{upper}.
 }
 \description{
 Bootstrap percentile CIs for all lm coefficients and sigma using infer

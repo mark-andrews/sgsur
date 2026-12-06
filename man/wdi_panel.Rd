@@ -2,14 +2,14 @@
 % Please edit documentation in R/data.R
 \name{wdi_panel}
 \alias{wdi_panel}
-\title{World Development Indicators (1990 – 2024) panel}
+\title{World Development Indicators (1990 – 2023) panel}
 \format{
 A tibble with 6582 rows (one per country × year) and 8 variables:
 \describe{
 \item{\code{country}}{English name of the country.}
 \item{\code{iso2c}}{ISO-3166 alpha-2 country code (e.g. “US”).}
 \item{\code{year}}{Calendar year of observation.}
-\item{\code{gdp}}{Gross Domestic Product, PPP-adjusted, in millions of constant 2017 international dollars (total economy size, millions of 2017 international $).}
+\item{\code{gdp}}{Gross Domestic Product, PPP-adjusted, in millions of constant 2021 international dollars (WDI indicator \code{NY.GDP.MKTP.PP.KD}).}
 \item{\code{gdp_growth}}{Real GDP growth rate (\% change from previous year).}
 \item{\code{inflation}}{Consumer-price inflation (annual \%).}
 \item{\code{lfp_male}}{Male labour-force participation rate (\%).}
@@ -18,11 +18,11 @@ A tibble with 6582 rows (one per country × year) and 8 variables:
 }
 \source{
 World Bank (2025), \emph{World Development Indicators} (database),
-retrieved 27 Jun 2025.  CC BY 4.0. \url{https://databank.worldbank.org/source/world-development-indicators}
+retrieved 30 June 2025.  CC BY 4.0. \url{https://databank.worldbank.org/source/world-development-indicators}
 }
 \description{
 \code{wdi_panel} is a country–year panel of some economic or development
-statistics (1990–2024).  Indicators come from the \strong{World Development
+statistics (1990–2023).  Indicators come from the \strong{World Development
 Indicators (WDI)} web-API maintained by the World Bank. This data was pulled with
 the \strong{WDI} R package.
 }

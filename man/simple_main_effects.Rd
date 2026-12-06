@@ -18,7 +18,9 @@ is performed.}
 returned. If FALSE, a list with each \code{aov_car} model is returned.}
 }
 \value{
-A list of \code{afex::afex_aov} objects
+If \code{table_only = TRUE}, a tibble of the F-tests, with one row per
+level of \code{by}. If \code{table_only = FALSE}, a named list of \code{afex::afex_aov}
+objects.
 }
 \description{
 For each level of one independent variable, perform an Anova with another

@@ -13,7 +13,7 @@ normal_auc(lower_bound = -Inf, upper_bound = Inf, mean = 0, sd = 1)
 
 \item{mean}{(numeric) The mean of the normal distribution}
 
-\item{sd}{(numeric) The standard deviaion of the normal distribution}
+\item{sd}{(numeric) The standard deviation of the normal distribution}
 }
 \value{
 (numeric) The probability of being between the lower bound and upper

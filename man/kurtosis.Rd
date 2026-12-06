@@ -17,8 +17,7 @@ distribution maps to 0.  Defaults to \code{FALSE} (raw kurtosis).}
 }
 \value{
 A single numeric value: raw kurtosis by default, excess
-kurtosis when \code{excess = TRUE}.  Returns \code{NA_real_} if the vector
-has fewer than four non‐missing observations.
+kurtosis when \code{excess = TRUE}.
 }
 \description{
 Calculates the sample \emph{raw} kurtosis of a numeric vector using

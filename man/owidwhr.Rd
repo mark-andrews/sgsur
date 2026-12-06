@@ -3,13 +3,14 @@
 \docType{data}
 \name{owidwhr}
 \alias{owidwhr}
-\title{Country–year panel of life-satisfaction and income (2011 – 2024)}
+\title{Country–year panel of life-satisfaction and income (2011 – 2023)}
 \format{
 A tibble with \strong{1 765 rows} (country–year observations) and \strong{6 variables}
 \describe{
 \item{country}{Country or territory name (OWID \emph{Entity} field).}
 \item{iso3c}{Three-letter ISO-3166 country code.}
-\item{year}{Calendar year, 2011 – 2024.}
+\item{year}{Year, 2011 – 2023. For \code{happiness}, this is the final year
+of the three-year survey period over which the score is averaged.}
 \item{happiness}{Mean Cantril-ladder score, 0 = worst possible life … 10 = best.}
 \item{gdp}{GDP per capita, PPP-adjusted, constant-2021 international $.}
 \item{lgdp}{Logarithm, base 10, of \code{gdp}.}
@@ -31,6 +32,15 @@ constant 2021 international $) for every country in the Our World in Data
 The raw CSV was downloaded on \strong{5 July 2025} and processed in
 \code{data-raw/whr2025.R}: rows with missing values or the aggregate
 observation “World” were removed and the log of GDP was added.
+}
+\details{
+The life-satisfaction scores published by the World Happiness Report are
+three-year averages. Our World in Data labels each average with the final
+year of its three-year survey period; for example, the value for 2023 is the
+average of survey data from 2021 to 2023, which was published in the
+\emph{World Happiness Report 2024}. The source also contains life-satisfaction
+scores labelled 2024, but GDP data end in 2023, so those rows were removed
+as having missing values.
 }
 \examples{
 # Correlation between happiness and (log) income over time

@@ -14,6 +14,8 @@ beta_plot(alpha, beta, show_hpd = FALSE, level = 0.95, xlim = c(0, 1))
 \item{show_hpd}{Show the HPD interval as a line segment.}
 
 \item{level}{Amount of mass in the HPD interval.}
+
+\item{xlim}{The limits on the x-axis.}
 }
 \value{
 A ggplot object.

@@ -31,7 +31,7 @@ based on the Gallup World Poll and other international data sources, as used in 
 \details{
 The dataset was constructed by extracting figures from the World Happiness Report 2024 Statistical Appendix.
 GDP, life expectancy, and other predictors are sourced or derived from international data repositories and surveys.
-Happiness scores are based on "Data for Figure 2.1" for the 2024 report \url{https://files.worldhappiness.report/WHR24_Data_Figure_2.1.xlx}.
+Happiness scores are based on "Data for Figure 2.1" for the 2024 report \url{https://files.worldhappiness.report/WHR24_Data_Figure_2.1.xls}.
 }
 \examples{
 summary(whr2024)

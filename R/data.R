@@ -32,7 +32,7 @@
 #' @seealso \code{\link{pisa2022uk}}
 #'
 #' @examples
-#' summarize(pisa, across(math:science, mean), .by = year)
+#' dplyr::summarize(pisa, dplyr::across(math:science, mean), .by = year)
 #'
 #' @keywords datasets
 "pisa"
@@ -62,32 +62,33 @@
 #' @seealso \code{\link{pisa}} for aggregated country-by-year summaries.
 #'
 #' @examples
+#' summary(pisa2022uk)
 #' @keywords datasets
 "pisa2022uk"
 
 
 #' Visual versus Verbal Perception and Responses
 #'
-#' An experiment studying the interaction between visual versus perception and visual versus verbal responses.
+#' An experiment studying the interaction between visual versus verbal tasks
+#' and visual versus verbal responses.
 #'
-#' Subjects carried out two kinds of tasks. One task was visual (describing a
-#' diagram), and the other was classed as verbal (reading and describing a
-#' sentence sentences). They reported the results either by pointing (a "visual"
-#' response), or speaking (a verbal response). Time to complete each task was
-#' recorded in seconds.
+#' Subjects carried out two kinds of tasks. One task was visual (identifying
+#' letters), and the other was verbal (identifying sentences). They reported
+#' the results either by pointing (a "visual" response), or speaking (a verbal
+#' response). Time to complete each task was recorded in seconds.
 #'
 #' @name vizverb
 #' @docType data
-#' @format A data frame with 80 observations on the following 5 variables.
+#' @format A data frame with 80 observations on the following 4 variables.
 #' \describe{
 #' \item{subject}{Subject identifying number (\code{s1} to \code{s20})}
-#' \item{task}{Describe a diagram (`visual`) or a sentence (`verbal`)}
+#' \item{task}{Follow a letter (`visual`) or a sentence (`verbal`)}
 #' \item{response}{Point response (`visual`) or say response (`verbal`)}
 #' \item{time}{Response time (in seconds)}
 #' }
 #' @source This data set was taken from the
-#'   \href{https://cran.r-project.org/package=Stat2Data}{`Stats2Data`
-#'   R package}. From the description in that package, the original data appear
+#'   \href{https://cran.r-project.org/package=Stat2Data}{`Stat2Data`
+#'   R package}, where it is named `VisualVerbal`. From the description in that package, the original data appear
 #'   to have been collected in a Mount Holyoke College psychology class based
 #'   replication of an experiment by Brooks, L., R. (1968) "Spatial and verbal
 #'   components of the act of recall," Canadian J. Psych. V 22, pp. 349 - 368.
@@ -119,13 +120,13 @@
 #'   \item{rater_sex}{Sex of rater (female or male)}
 #'   }
 #' @source This data set was taken from the
-#'   \href{https://cran.r-project.org/package=Stat2Data}{`Stats2Data`
-#'    R package}. From the description in that package, the original is based on
-#'   G. Rhodes et al. (2012), "Women can judge sexual unfaithfulness from
-#'   unfamiliar men's faces," Biology Letters, November 2012. All of the 68
-#'   raters were heterosexual Caucasians, as were the 170 persons who were
-#'   rated. (We have deleted 3 subjects with missing values and 16 subjects who
-#'   were over age 35.)
+#'   \href{https://cran.r-project.org/package=Stat2Data}{`Stat2Data`
+#'    R package}, where it is named `FaithfulFaces`. From the description in
+#'   that package, the original is based on G. Rhodes et al. (2012), "Women can
+#'   judge sexual unfaithfulness from unfamiliar men's faces," Biology Letters,
+#'   November 2012. All of the 68 raters were heterosexual Caucasians, as were
+#'   the 170 persons who were rated. The `Stat2Data` authors deleted 3 subjects
+#'   with missing values and 16 subjects who were over age 35.
 #' @keywords datasets
 "faithfulfaces"
 
@@ -140,7 +141,7 @@
 #' (1919). Subsequently epidemiological studies of the disorder have
 #' consistently shown an earlier onset in men than in women. One model that has
 #' been suggested to explain this observed difference is known as the subtype
-#' model which postulates two type of schizophrenia, one characterised by early
+#' model which postulates two types of schizophrenia, one characterised by early
 #' onset, typical symptoms and poor premorbid competence, and the other by late
 #' onset, atypical symptoms, and good premorbid competence.  The early onset
 #' type is assumed to be largely a disorder of men and the late onset largely a
@@ -163,7 +164,7 @@
 
 
 
-#' Country–year panel of life-satisfaction and income (2011 – 2024)
+#' Country–year panel of life-satisfaction and income (2011 – 2023)
 #'
 #' `owidwhr` combines the *Cantril ladder* measure of life-satisfaction
 #' (published in the *World Happiness Report*) with GDP per capita (PPP,
@@ -173,11 +174,20 @@
 #' `data-raw/whr2025.R`: rows with missing values or the aggregate
 #' observation “World” were removed and the log of GDP was added.
 #'
+#' The life-satisfaction scores published by the World Happiness Report are
+#' three-year averages. Our World in Data labels each average with the final
+#' year of its three-year survey period; for example, the value for 2023 is the
+#' average of survey data from 2021 to 2023, which was published in the
+#' *World Happiness Report 2024*. The source also contains life-satisfaction
+#' scores labelled 2024, but GDP data end in 2023, so those rows were removed
+#' as having missing values.
+#'
 #' @format A tibble with **1 765 rows** (country–year observations) and **6 variables**
 #' \describe{
 #'   \item{country}{Country or territory name (OWID *Entity* field).}
 #'   \item{iso3c}{Three-letter ISO-3166 country code.}
-#'   \item{year}{Calendar year, 2011 – 2024.}
+#'   \item{year}{Year, 2011 – 2023. For `happiness`, this is the final year
+#'     of the three-year survey period over which the score is averaged.}
 #'   \item{happiness}{Mean Cantril-ladder score, 0 = worst possible life … 10 = best.}
 #'   \item{gdp}{GDP per capita, PPP-adjusted, constant-2021 international $.}
 #'   \item{lgdp}{Logarithm, base 10, of `gdp`.}
@@ -196,19 +206,23 @@
 #'   arrange(desc(r))
 "owidwhr"
 
-#' World Happiness Report 2025 cross-section (survey year 2023)
+#' World Happiness Report cross-section (Our World in Data year 2023)
 #'
-#' `whr2025` is a single-year slice of \code{\link{owidwhr}}, keeping the observations
-#' labelled **2023** that feed the headline ranking in the *World Happiness
-#' Report 2025*.  An ordered factor `income` classifies countries into GDP
+#' `whr2025` is a single-year slice of \code{\link{owidwhr}}, keeping the
+#' observations labelled **2023**. Despite the name, which is kept for
+#' consistency with the textbook, the life-satisfaction scores are those
+#' published in the *World Happiness Report 2024*: averages of survey data from
+#' 2021 to 2023 (see \code{\link{owidwhr}}). GDP per capita is for 2023.
+#' An ordered factor `income` classifies countries into GDP
 #' terciles (*low < medium < high*) for quick, colour-friendly graphics.
 #'
 #' @format A tibble with **139 rows** (one per country) and **6 variables**
 #' \describe{
 #'   \item{country}{Country or territory name.}
 #'   \item{iso3c}{Three-letter ISO-3166 country code.}
-#'   \item{happiness}{Average Cantril-ladder score for 2022 – 2024, reported by WHR as 2023.}
-#'   \item{gdp}{GDP per capita, PPP, constant-2021 international $.}
+#'   \item{happiness}{Average Cantril-ladder score for survey years 2021 – 2023,
+#'     as published in the *World Happiness Report 2024*.}
+#'   \item{gdp}{GDP per capita, PPP, constant-2021 international $, for 2023.}
 #'   \item{lgdp}{Logarithm, base 10, of `gdp`.}
 #'   \item{income}{Ordered factor with three levels: `low`, `medium`, `high`
 #'                 (terciles of `gdp`).}
@@ -273,12 +287,12 @@ NULL
 
 
 
-#' @title World Development Indicators (1990 – 2024) panel
+#' @title World Development Indicators (1990 – 2023) panel
 #'
 #' @name wdi_panel
 #' @description
 #' `wdi_panel` is a country–year panel of some economic or development
-#'  statistics (1990–2024).  Indicators come from the **World Development
+#'  statistics (1990–2023).  Indicators come from the **World Development
 #'  Indicators (WDI)** web-API maintained by the World Bank. This data was pulled with
 #'  the **WDI** R package.
 #'
@@ -287,7 +301,7 @@ NULL
 #'   \item{\code{country}}{English name of the country.}
 #'   \item{\code{iso2c}}{ISO-3166 alpha-2 country code (e.g. “US”).}
 #'   \item{\code{year}}{Calendar year of observation.}
-#'   \item{\code{gdp}}{Gross Domestic Product, PPP-adjusted, in millions of constant 2017 international dollars (total economy size, millions of 2017 international $).}
+#'   \item{\code{gdp}}{Gross Domestic Product, PPP-adjusted, in millions of constant 2021 international dollars (WDI indicator \code{NY.GDP.MKTP.PP.KD}).}
 #'   \item{\code{gdp_growth}}{Real GDP growth rate (% change from previous year).}
 #'   \item{\code{inflation}}{Consumer-price inflation (annual %).}
 #'   \item{\code{lfp_male}}{Male labour-force participation rate (%).}
@@ -298,7 +312,7 @@ NULL
 #' Downloaded via World Bank data API on **30 June 2025** using `data-raw/wdi_panel.R`.
 #'
 #' @source World Bank (2025), *World Development Indicators* (database),
-#' retrieved 27 Jun 2025.  CC BY 4.0. <https://databank.worldbank.org/source/world-development-indicators>
+#' retrieved 30 June 2025.  CC BY 4.0. <https://databank.worldbank.org/source/world-development-indicators>
 #'
 #' @seealso The \code{data-raw/wdi_panel.R} script in the source code of this
 #' package was used to download the data using the World Bank's API.
@@ -350,7 +364,7 @@ NULL
 #'   \item{\code{lsd}}{(ordinal) Respondent's LSD (lysergic acid diethylamide) consumption. }
 #'   \item{\code{meth}}{(ordinal) Respondent's methadone consumption. Note that is methadone, and not methamphetamine.}
 #'   \item{\code{mushrooms}}{(ordinal) Respondent's psilocybin mushrooms consumption. }
-#'   \item{\code{nicotine}}{(ordinal) Respondent's nicontine consumption. }
+#'   \item{\code{nicotine}}{(ordinal) Respondent's nicotine consumption. }
 #'   \item{\code{semer}}{(ordinal) Respondent's "semeron" consumption. Semeron is a fictitious drug that was used to identify over-claimers. }
 #'   \item{\code{vsa}}{(ordinal) Respondent's  volatile substance abuse (solvents etc) consumption.}
 #' }
@@ -360,7 +374,7 @@ NULL
 #'   dataset is the dataset that accompanies the Fehrman et al (2017) paper.
 #'   However, most of the variables in that dataset were recoded from their
 #'   original values by converting them into standardized real numbers. Details
-#'   of the original values of all variables
+#'   of the original values of all variables are given on the
 #'   \href{https://archive.ics.uci.edu/ml/datasets/Drug+consumption+%28quantified%29#}{UCI
 #'   Machine Learning Repository webpage}, and also in the codebook named
 #'   "36536-0001-Codebook.pdf" available from
@@ -432,16 +446,17 @@ NULL
 
 
 #' @title Scores from a Mathematics Placement Exam
-#' @description Scores on a mathematics placement exam in an unnaned liberal arts college, presumably in the US.
+#' @description Scores on a mathematics placement exam in an unnamed liberal arts college, presumably in the US.
 #' @name mathplacement
-#' @format A data frame with 2696 rows and 1 variable
+#' @format A data frame with 2661 rows and 1 variable
 #' \describe{
 #' \item{\code{score}}{(numeric) Score on exam}
 #' }
 #'
 #'
-#' @source This data set is a subset of the `MathPlacement` data set in the \href{https://cran.r-project.org/package=Stat2Data}{`Stats2Data` R package}.
-#' Specifically, the `score` variable is the the `PlcmtScore` variable from `MathPlacement`.
+#' @source This data set is a subset of the `MathPlacement` data set in the \href{https://cran.r-project.org/package=Stat2Data}{`Stat2Data` R package}.
+#' Specifically, the `score` variable is the `PlcmtScore` variable from `MathPlacement`,
+#' with the 35 missing values removed.
 NULL
 
 #' @title Reaction times from one condition of a keyboard typing experiment
@@ -452,17 +467,20 @@ NULL
 #'   letters in length. In the experimental condition recorded in this data set, the
 #'   keyboard was visible as normal. On each trial, the time in milliseconds taken to type the first
 #'   letter was recorded. Only trials where the word was correctly typed are
-#'   recorded in this data set.
+#'   used, and each row gives one participant's average over those trials in
+#'   one condition.
 #' @name behmercrump_vis
 #' @format A data frame with 114 rows and 3 variables
 #' \describe{
 #'   \item{\code{subject}}{(factor) Identifier of participant in experiment.}
 #'   \item{\code{condition}}{(factor) The experimental condition that determined the type of stimulus that was displayed on each trial
-#'   of the condition where the keyboard was visible. Either a normal English word (normal) or a
-#'   random string of letters (random) or a random string of letters with
-#'   typical English letter bigrams.}
-#'   \item{\code{log_rt}}{(numeric) The natural
-#'   logarithm of the time to type the first letter on each trial.} }
+#'   of the condition where the keyboard was visible. Either a normal English word (`normal`), a
+#'   nonword made of letter bigrams that are typical in English (`bigrams`), or a
+#'   random string of letters (`random`).}
+#'   \item{\code{log_rt}}{(numeric) The natural logarithm of the participant's
+#'   mean time (in milliseconds) to type the first letter, averaged over the
+#'   correctly typed trials in that condition (trials with times of 5000 ms or
+#'   more excluded).} }
 #'
 #' @details This data is taken from the keyboard visible condition of Experiment 1 that is described in the 2017 paper "Spatial Knowledge during Skilled
 #' Action Sequencing: Hierarchical versus Nonhierarchical Representations" \insertCite{behmer2017spatial}{sgsur}.
@@ -480,18 +498,21 @@ NULL
 #'   keyboard was visible as normal. In the other condition, the keyboard was
 #'   occluded. On each trial, the time in milliseconds taken to type the first
 #'   letter was recorded. Only trials where the word was correctly typed are
-#'   recorded in this data set.
+#'   used, and each row gives one participant's average over those trials in
+#'   one condition.
 #'
 #' @name behmercrump
 #' @format A data frame with 228 rows and 4 variables
 #' \describe{
 #'   \item{\code{subject}}{(factor) Identifier of participant in experiment.}
-#'   \item{\code{keyboard}}{(factor) Experiment condition indicating if the keyboard visible or occluded.}
-#'   \item{\code{condition}}{(factor) The experimental condition that determined the type of stimulus that was displayed: either a normal English word (normal) or a
-#'   random string of letters (random) or a random string of letters with
-#'   typical English letter bigrams.}
-#'   \item{\code{log_rt}}{(numeric) The natural
-#'   logarithm of the time to type the first letter on each trial.} }
+#'   \item{\code{keyboard}}{(factor) Experiment condition indicating if the keyboard was visible (`visible`) or occluded (`covered`).}
+#'   \item{\code{condition}}{(factor) The experimental condition that determined the type of stimulus that was displayed: either a normal English word (`normal`), a
+#'   nonword made of letter bigrams that are typical in English (`bigrams`), or a
+#'   random string of letters (`random`).}
+#'   \item{\code{log_rt}}{(numeric) The natural logarithm of the participant's
+#'   mean time (in milliseconds) to type the first letter, averaged over the
+#'   correctly typed trials in that condition (trials with times of 5000 ms or
+#'   more excluded).} }
 #'
 #' @details This data is taken from Experiment 1 that is described in the 2017 paper "Spatial Knowledge during Skilled
 #' Action Sequencing: Hierarchical versus Nonhierarchical Representations" \insertCite{behmer2017spatial}{sgsur}.
@@ -508,7 +529,7 @@ NULL
 #'   unfamiliar categories (e.g., feather, guitar, hedgehog). In both groups, on
 #'   each experimental trial, the object was occluded and when it reappeared it
 #'   was either unchanged, changed for a different object of the same category,
-#'   or change for an object of a different category. The research focus of the
+#'   or changed for an object of a different category. The research focus of the
 #'   experiment was the extent to which the change (or lack of change) affected
 #'   the amplitude of the negative central wave (Nc) event related potential
 #'   (ERP), which is believed to be a signal of change detection in infants.
@@ -518,7 +539,7 @@ NULL
 #'   \item{\code{id}}{(factor) Identifier of participant (a 12 month old infant) in experiment.}
 #'
 #'   \item{\code{category}}{(factor) Between subjects experimental condition indicating if the
-#'   objects were visible or occluded.}
+#'   objects were from `familiar` or `unfamiliar` categories.}
 #'
 #'   \item{\code{change}}{(factor) The within-subjects experimental condition
 #'   that describes how the stimulus object changes, with values `no` (no change
@@ -536,7 +557,7 @@ NULL
 #'     and Gliga (2021). \insertCite{pomiechowska2021nonverbal}{sgsur}.
 #' @references
 #'   \insertRef{pomiechowska2021nonverbal}{sgsur}
-#' @source The original raw data set is publicly available on the Open Science Foundation at \href{https://osf.io/652cp/}{https://osf.io/652cp/}.
+#' @source The original raw data set is publicly available on the Open Science Framework at \href{https://osf.io/652cp/}{https://osf.io/652cp/}.
 NULL
 
 
@@ -552,13 +573,13 @@ NULL
 #'    \item{gender}{Binary variable indicating the subject's sex: `male` or `female`.}
 #'    \item{height}{Height in centimeters.}
 #'    \item{weight}{Weight in kilograms.}
-#'    \item{handedness}{Categorical variable indicating if the person is left, or right handed, or both.}
+#'    \item{handedness}{Categorical variable indicating if the person is left handed (`left`), right handed (`right`), or uses either hand (`either`).}
 #'    \item{age}{Age in years}
 #'    \item{race}{Race, with categories like `white`, `black`, `hispanic`.}
 #'    \item{height_tercile}{The tercile of the person's height.}
-#'    \item{age_tercile}{The tercile of the person's weight.}
+#'    \item{age_tercile}{The tercile of the person's age.}
 #' }
-#' @source This data is a transformed version of data sets obtained the \href{https://www.openlab.psu.edu/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
+#' @source This data is a transformed version of data sets obtained from the \href{https://www.openlab.psu.edu/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
 NULL
 
 
@@ -583,7 +604,7 @@ NULL
 #' @details
 #' The dataset was constructed by extracting figures from the World Happiness Report 2024 Statistical Appendix.
 #' GDP, life expectancy, and other predictors are sourced or derived from international data repositories and surveys.
-#' Happiness scores are based on "Data for Figure 2.1" for the 2024 report \url{https://files.worldhappiness.report/WHR24_Data_Figure_2.1.xlx}.
+#' Happiness scores are based on "Data for Figure 2.1" for the 2024 report \url{https://files.worldhappiness.report/WHR24_Data_Figure_2.1.xls}.
 #'
 #' @source \url{https://www.worldhappiness.report/ed/2024/}
 #'
@@ -595,13 +616,13 @@ NULL
 #'
 #' A tibble drawn from the 2021 cross-section of the US
 #' General Social Survey (GSS). The data frame keeps just a few variables that
-#' are useful for investing predictors of personal earnings (`income`).
+#' are useful for investigating predictors of personal earnings (`income`).
 #'
 #' @format A tibble with 2444 rows and 10 variables:
 #' \describe{
 #'   \item{`income`}{\code{double}. Respondent’s \emph{personal} earnings in
 #'     \strong{constant 1986 US dollars} (variable \code{REALRINC} in the
-#'     original GSS). Zero and negative values were
+#'     original GSS). Respondents with no recorded value were
 #'     dropped.}
 #'   \item{`lincome`}{\code{double}. \code{log10(income)} – a log-scaled
 #'     version that is closer to normal and is the recommended dependent
@@ -618,7 +639,7 @@ NULL
 #'   \item{`hours`}{\code{double}. Usual weekly hours of work
 #'     (\code{HRS1}); missing when not working.}
 #'   \item{`prestige`}{\code{double}. Occupational prestige score
-#'     (\code{PRESTG10}; range 16–86).}
+#'     (\code{PRESTG10}; range 16–80).}
 #'   \item{`childs`}{\code{double}. Number of children ever had
 #'     (\code{CHILDS}).}
 #'   \item{`fulltime`}{\code{factor} with levels \code{"Full-time"},
@@ -628,10 +649,12 @@ NULL
 #'
 #' @details
 #' \itemize{
-#'   \item Only respondents with non-missing \code{income}, \code{degree},
-#'         \code{sex}, and \code{age} are kept.
+#'   \item Only respondents with non-missing \code{income} and \code{degree},
+#'         and with \code{sex} recorded as male or female, are kept.
+#'         Other variables, including \code{age}, may contain missing values.
 #'   \item The original “dbl + lbl” (labelled) SPSS columns were converted
-#'         to plain numerics or factors with \code{haven::as_factor()}.
+#'         to factors (\code{degree}, \code{sex}, \code{marital},
+#'         \code{fulltime}) or to plain numerics (all others).
 #'   \item Constant-dollar scaling means you can compare earnings across
 #'         survey years if you wish; for interpretations in 2021 dollars
 #'         multiply by \eqn{270.97 / 109.6 \approx 2.47} (CPI-U ratio).
@@ -643,8 +666,9 @@ NULL
 #'   (see \code{data-raw/gss2021.R}).
 #'
 #' @references
-#' Smith, Tom W., Peter V. Marsden, Michael Hout, and Jibum Kim. 2022.
-#' *General Social Survey, 1972–2021*. NORC at the University of Chicago.
+#' Davern, Michael; Bautista, Rene; Freese, Jeremy; Herd, Pamela; and
+#' Morgan, Stephen L. *General Social Survey 1972–2024*. Machine-readable
+#' data file. NORC at the University of Chicago.
 #'
 #' @examples
 #' data(gss2021)
@@ -837,7 +861,7 @@ NULL
 #' usual sleep duration, and employment status for participants aged 18 and over.
 #' Rows are participants from the resampled NHANES 2009–2012 teaching dataset.
 #'
-#' @format A tibble with 3 variables:
+#' @format A tibble with 6400 rows and 3 variables:
 #' \describe{
 #'   \item{Depressed}{Ordered factor with levels
 #'     \code{None < Several < Most}, indicating how often in the past 30 days
@@ -896,18 +920,18 @@ NULL
 #'   \code{DaysPhysHlthBad},
 #'   \code{AlcoholYear},
 #'   \code{SexNumPartnLife},
-#'   \code{SexAge},
-#'   \code{SurveyYr}.
+#'   \code{SexAge}.
+#' \item Rows in which \code{DaysPhysHlthBad}, \code{AlcoholYear} and
+#'   \code{SexNumPartnLife} are all missing were removed.
 #' }
 #'
-#' @format A tibble with columns:
+#' @format A tibble with 3361 rows and 5 columns:
 #' \describe{
-#'   \item{SurveyYr}{Factor. Survey wave; here always \code{"2011_12"}.}
-#'   \item{Age}{Numeric. Age in years (also used as offset in one model).}
+#'   \item{Age}{Integer. Age in years (also used as offset in one model).}
 #'   \item{DaysPhysHlthBad}{Integer. # days physical health was “not good” (last 30 days).}
 #'   \item{AlcoholYear}{Integer. # days drank alcohol in the last year.}
 #'   \item{SexNumPartnLife}{Integer. Lifetime number of sexual partners.}
-#'   \item{SexAge}{Numeric. Age at first sexual intercourse.}
+#'   \item{SexAge}{Integer. Age at first sexual intercourse.}
 #' }
 #'
 #' @source \pkg{NHANES} package, dataset \code{NHANES}.

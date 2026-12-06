@@ -10,7 +10,9 @@ re_scale(data, ...)
 \item{data}{A data frame / tibble.}
 
 \item{...}{Tidy-select expression(s) that pick the columns to rescale.
-If omitted, \emph{all} numeric columns are standardised.}
+If omitted, \emph{all} numeric columns are standardised.
+Columns with zero or undefined standard deviation are left
+unchanged.}
 }
 \value{
 A data frame of the same class as \code{data}.
@@ -19,7 +21,7 @@ A data frame of the same class as \code{data}.
 Z-score selected numeric columns
 }
 \examples{
-# Format all numeric columns to 3 decimal places
+# Standardise all numeric columns
 mtcars_df <- tibble::as_tibble(mtcars)
 re_scale(mtcars_df)
 

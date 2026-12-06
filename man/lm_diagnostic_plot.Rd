@@ -57,7 +57,7 @@ A well‑specified model shows a roughly horizontal band around 0 with no system
 \strong{2) \code{type = "qq"} — Normal Q–Q of standardised residuals}
 
 Ordered standardised residuals against theoretical normal quantiles with a reference line.
-Points close to the line indicate approximate normality; tail bending indicates heavy tails; an S‑shape indicates skewness.
+Points close to the line indicate approximate normality; an S‑shape, with both tails bending away from the line, indicates heavier or lighter tails than normal; a single curve or bow indicates skewness.
 
 \strong{3) \code{type = "scale"} — Scale–location}
 

@@ -37,7 +37,7 @@ student-level scores with \code{dplyr::summarise()} after dropping records
 with missing \code{year}, \code{country}, or \code{gender}.
 }
 \examples{
-summarize(pisa, across(math:science, mean), .by = year)
+dplyr::summarize(pisa, dplyr::across(math:science, mean), .by = year)
 
 }
 \references{

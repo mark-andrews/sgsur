@@ -22,11 +22,11 @@ scatterplot(
 \item{data}{A data frame with the \code{x} and \code{y} variables.}
 
 \item{by}{An optional variable, usually categorical (factor or
-character), by which the points in the scatterplot are byed and
+character), by which the points in the scatterplot are grouped and
 coloured.}
 
 \item{best_fit_line}{A logical variable indicating if the line of best fit
-should shown or not.}
+should be shown or not.}
 
 \item{xlab}{The label of the x-axis (defaults to the \code{x} variable name).}
 
@@ -42,7 +42,7 @@ dimensional scatterplots, i.e. using \code{geom_point}. It provides the option o
 colouring point by a third variable, one that is usually, though not
 necessarily categorical. Also, it provides the option of placing the line of
 best fit on the scatterplot. If points are coloured by a categorical
-variable, the a different line of best for each value of the categorical
+variable, then a different line of best fit for each value of the categorical
 variable is provided.
 }
 \examples{

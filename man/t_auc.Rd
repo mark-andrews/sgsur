@@ -16,8 +16,8 @@ This is usually, but not necessarily, an integer.}
 }
 \value{
 (numeric) The probability of being between the lower bound and upper
-bound in a t distributed random variable whose mean and standard
-deviation are those specified.
+bound in a random variable with a standard t-distribution with \code{nu}
+degrees of freedom.
 }
 \description{
 Area under t-distribution between two bounds

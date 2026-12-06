@@ -1,7 +1,7 @@
 `%>%` <- magrittr::`%>%`
 
-#' Sample red and black marbles from an urn of marbles 
-#' #'
+#' Sample red and black marbles from an urn of marbles
+#'
 #' @param red The number of red marbles in the urn.
 #' @param black The number of black marbles in the urn.
 #' @param sample_size The number of marbles to draw from the urn.
@@ -11,10 +11,16 @@
 #'   return a data frame of the number of times each combination of red and
 #'   black marbles occur in the samples.
 #' 
-#' @return A data frame with two columns: `n_red` and `n_black`, which give the
-#'   number of red and black marbles, respectively, in the sample of size
-#'   `sample_size`. Each row of the data frame gives the results of the
-#'    repetition of this experiment.
+#' @param red_proportion,urn_size Currently unused.
+#'
+#' @return If `tally = FALSE` and `repetitions > 1`, a data frame with two
+#'   columns, `red` and `black`, which give the number of red and black
+#'   marbles, respectively, in the sample of size `sample_size`. Each row
+#'   gives the result of one repetition. If `repetitions = 1`, a named vector
+#'   with elements `red` and `black`. If `tally = TRUE`, a data frame with one
+#'   row per observed combination of `red` and `black`, giving the number of
+#'   repetitions with that combination (`tally`) and its relative frequency
+#'   (`prob`).
 #' @export
 #'
 #' @examples
@@ -84,10 +90,14 @@ urn_sampler <- function(red = 50,
 #' can be specified. If `red_proportion` is specified, then
 #' `red` and `black` will be ignored.
 #' @param observed_red The number of red marbles in a sample. This
-#' is optional. TODO more documentation here please
+#' is optional, and is used only when `red_proportion` is specified.
 #' @param replace Is the sampling with or without replacement?
 #'
-#' @return
+#' @return A data frame with one row for each possible number of red marbles
+#'   in the sample, giving the numbers of red (`red`) and black (`black`)
+#'   marbles and the probability of that outcome (`prob`). If `observed_red`
+#'   and `red_proportion` are given, a logical column `as_or_more_extreme`
+#'   is included instead of the intermediate calculations.
 #' @export
 #'
 #' @examples
@@ -162,8 +172,12 @@ urn_sampling_distribution <- function(red = 50,
 #' @param sample_size The sample size.
 #' @param hypothesis The hypothesized probability parameter.
 #' @param observed The observed number of successes in the sample.
+#' @param level The confidence level of the interval.
 #'
-#' @return
+#' @return For `binomial_pvalue()` and `binomial_svalue()`, a named numeric
+#'   vector with one p-value (or s-value) per hypothesized value. For
+#'   `binomial_confint()`, a numeric vector with the lower and upper bounds of
+#'   the confidence interval.
 #' @export
 #' @import purrr
 #'
@@ -240,7 +254,7 @@ likelihood_interval_roots <- function(m, n, z=1/4) {
 #'   show likelihood interval 1/2^interval
 #' @return A ggplot object
 #' @examples
-#' binomial_likelihood(250, 135)
+#' binomial_likelihood_plot(135, 250)
 #' @import tibble
 #' @import ggplot2
 binomial_likelihood_plot <- function(m, n, lim = c(0, 1), interval = NULL){
@@ -279,6 +293,7 @@ binomial_likelihood_plot <- function(m, n, lim = c(0, 1), interval = NULL){
 #' @param beta Second shape parameter of the Beta distribution.
 #' @param show_hpd Show the HPD interval as a line segment.
 #' @param level Amount of mass in the HPD interval.
+#' @param xlim The limits on the x-axis.
 #' @return A ggplot object.
 #' @import tibble
 #' @import ggplot2
@@ -323,7 +338,7 @@ beta_plot <- function(alpha, beta, show_hpd = FALSE, level = 0.95, xlim = c(0, 1
 #' @param show_hpd Show the HPD interval
 #' @param level The amount of mass in HPD interval
 #' @param xlim The limits on x-axis
-#' @return
+#' @return A ggplot object.
 #' @examples
 #' binomial_posterior_plot(250, 139, 5, 5)
 #' binomial_posterior_plot(100, 60, 2, 2, level = 0.99)
@@ -332,10 +347,11 @@ binomial_posterior_plot <- function(n, m, alpha=1, beta=1, show_hpd = TRUE, leve
   beta_plot(m + alpha, n - m + beta, show_hpd = show_hpd, level = level, xlim = xlim)
 }
 
-#' The high posterior density interval of a Beta distribution.
+#' The highest posterior density interval of a Beta distribution.
 #' 
 #' @param alpha First shape parameter of the Beta distribution.
 #' @param beta Second shape parameter of the Beta distribution.
+#' @param level Amount of mass in the HPD interval.
 #' @return A list with lower and upper bound of the HPD interval, and minimum density of interval.
 #' @examples
 #' get_beta_hpd(10, 5)
@@ -410,15 +426,16 @@ get_beta_hpd <- function(alpha, beta, level = 0.95){
   
 }
 
-#' The high posterior density interval in a binomial problem with Beta prior.
+#' The highest posterior density interval in a binomial problem with Beta prior.
 #' 
-#' @param m Number of successes
-#' @param n Number of trials
+#' @param sample_size Number of trials
+#' @param observed Number of successes
 #' @param alpha First shape parameter of the Beta prior distribution.
 #' @param beta Second shape parameter of the Beta prior distribution.
+#' @param level Amount of mass in the HPD interval.
 #' @return A vector with lower and upper bound of the HPD interval.
 #' @examples
-#' binomial_posterior_hpd(172, 1300)
+#' binomial_posterior_hpd(1300, 172)
 #' @export
 binomial_posterior_hpd <- function(sample_size, observed, alpha=1, beta=1, level = 0.95){
   n <- sample_size
@@ -434,7 +451,8 @@ binomial_posterior_hpd <- function(sample_size, observed, alpha=1, beta=1, level
 #'
 #' @param alpha First shape parameter of the Beta distribution
 #' @param beta Second shape parameter of the Beta distribution
-#' @return A list with summary statistics of the Beta distribution
+#' @return A named numeric vector with the mean (`mean`) and standard
+#'   deviation (`sd`) of the Beta distribution.
 #' @examples
 #' beta_summary(3, 5)
 #' @export
@@ -453,13 +471,14 @@ beta_summary <- function(alpha, beta){
 
 #' Summary stats of posterior distribution of binomial model with Beta prior
 #'
-#' @param n Number of trials
-#' @param m Number of successes
+#' @param sample_size Number of trials
+#' @param observed Number of successes
 #' @param alpha First shape parameter of the Beta prior
 #' @param beta Second shape parameter of the Beta prior
-#' @return A list with summary statistics of the posterior distribution
+#' @return A named numeric vector with the mean (`mean`) and standard
+#'   deviation (`sd`) of the posterior distribution.
 #' @examples
-#' binomial_posterior_summary(3, 5)
+#' binomial_posterior_summary(5, 3)
 #' @export
 binomial_posterior_summary <- function(sample_size, observed, alpha=1, beta=1){
   n <- sample_size

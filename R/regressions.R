@@ -25,7 +25,7 @@
 #' \strong{2) \code{type = "qq"} — Normal Q–Q of standardised residuals}
 #'
 #' Ordered standardised residuals against theoretical normal quantiles with a reference line.
-#' Points close to the line indicate approximate normality; tail bending indicates heavy tails; an S‑shape indicates skewness.
+#' Points close to the line indicate approximate normality; an S‑shape, with both tails bending away from the line, indicates heavier or lighter tails than normal; a single curve or bow indicates skewness.
 #'
 #' \strong{3) \code{type = "scale"} — Scale–location}
 #'
@@ -213,7 +213,9 @@ lm_diagnostic_plot <- function(model,
 #'
 #' @return A tibble with two rows and columns:
 #' \code{measure} (\code{"skewness"} or \code{"kurtosis"}),
-#' \code{estimate}, \code{lower}, \code{upper}, \code{n}, \code{reps}, \code{level}.
+#' \code{estimate}, \code{lower}, \code{upper}.
+#' Kurtosis is raw kurtosis (3 for a normal distribution); see
+#' \code{\link{kurtosis}}.
 #'
 #' @examples
 #' fit <- lm(mpg ~ wt, data = mtcars)
@@ -262,8 +264,9 @@ residual_shape_ci <- function(model, reps = 10000, level = 0.95, seed = NULL) {
 #' @param level Confidence level (default 0.95).
 #' @param sigma Should confidence intervals for residual standard deviation be included?
 #' @param seed  Optional integer for reproducibility.
-#' @return A tibble with rows for each coefficient and for \code{sigma},
-#'   columns: \code{term}, \code{estimate}, \code{lower}, \code{upper}.
+#' @return A tibble with a row for each coefficient and, if
+#'   \code{sigma = TRUE}, a row for \code{sigma}, with columns
+#'   \code{term}, \code{estimate}, \code{lower}, \code{upper}.
 #' @examples
 #' fit <- lm(mpg ~ wt + hp, data = mtcars)
 #' lm_bootstrap_ci(fit, reps = 2000, seed = 1)
@@ -414,7 +417,7 @@ get_dummy_code <- function(data, vars) {
 #'     \item{`fstat`}{Model \eqn{F}-statistic.}
 #'     \item{`num_df`}{Numerator degrees of freedom.}
 #'     \item{`den_df`}{Denominator (residual) degrees of freedom.}
-#'     \item{`p_value`}{Two-sided *p*-value for the overall \eqn{F} test.}
+#'     \item{`p_value`}{Upper-tail *p*-value for the overall \eqn{F} test.}
 #'   }
 #'
 #' @examples
@@ -443,12 +446,12 @@ lm_model_summary <- function(model) {
 #' R-squared with exact confidence interval
 #'
 #' Extracts the in-sample coefficient of determination (\eqn{R^{2}}) from a
-#' fitted \code{\link[stats]{lm}} model and appends an exact two-sided
-#' confidence interval obtained by inverting the non-central \(F\) distribution.
+#' fitted \code{\link[stats]{lm}} model and appends a two-sided
+#' confidence interval.
 #'
-#' Internally the function calls \code{\link[performance]{r2}} with
-#' \code{ci_method = "analytical"}, which yields the Clopper–Pearson–type
-#' limits.
+#' Internally the function calls \code{\link[performance]{r2}}, which
+#' obtains the interval by inverting the sampling distribution of
+#' \eqn{R^{2}} under the assumption of normally distributed predictors.
 #' The point estimate and limits are reshaped into a one-row tibble for
 #' convenient downstream use.
 #'
@@ -485,13 +488,13 @@ get_rsq <- function(model, level = 0.95) {
 #'
 #' Retrieves the adjusted coefficient of determination (\eqn{R^{2}_{\text{adj}}})
 #' from a fitted \code{\link[stats]{lm}} model and attaches a two-sided
-#' confidence interval based on inversion of the non-central
-#' \emph{F} distribution.
+#' confidence interval.
 #'
-#' The function is a light wrapper around
-#' \code{\link[performance]{r2}(ci_method = "analytical")}, which computes
-#' both the point estimate and an exact Clopper–Pearson-type interval for the
-#' population value.
+#' The function is a light wrapper around \code{\link[performance]{r2}},
+#' which computes the interval by applying to the adjusted \eqn{R^{2}} the
+#' same inversion of the sampling distribution of \eqn{R^{2}} that is used
+#' by \code{\link{get_rsq}}. The interval should therefore be regarded as
+#' approximate.
 #' Results are returned as a one-row tibble for tidy downstream processing.
 #'
 #' @param model An object of class \code{"lm"}.
@@ -580,7 +583,7 @@ get_fstat <- function(model) {
 #'   to show for the F statistic.
 #'
 #' @return A length-one character vector like
-#'   \code{"F(4, 72) = 3.52, p = .011"}.
+#'   \code{"F(4, 72) = 3.52, p = 0.011"}.
 #' @export
 #'
 #' @examples
@@ -610,7 +613,7 @@ sprintf_fstat <- function(model, digits = 2) {
 #'
 #' @param model An object of class \code{"lm"}.
 #'
-#' @return A tibble with one row per model term and two numeric columns:
+#' @return A tibble with one row per model term and two columns:
 #'   \describe{
 #'     \item{\code{term}}{the name of the predictor or interaction term}
 #'     \item{\code{vif}}{the corresponding variance inflation factor}
@@ -781,7 +784,7 @@ get_residual_df <- function(model) {
 #'
 #' @param model An object of class [`aov`] or [`lm`].
 #' @param type  Character string specifying the sums-of-squares type:
-#'   `"I"`, `"II"`, or `"III"` (case-insensitive).
+#'   `"I"`, `"II"`, or `"III"`.
 #'   Defaults to `"II"`, in line with many applied-statistics conventions.
 #' @param ...   Additional arguments passed to [car::Anova()] when
 #'   `type` is `"II"` or `"III"`.
@@ -794,8 +797,10 @@ get_residual_df <- function(model) {
 #' * **Computation pathway**
 #'   \describe{
 #'     \item{Type I}{Calculated by applying [broom::tidy()] directly to the
-#'       fitted model object (`aov` or `lm`), which reproduces the sequential
-#'       sums-of-squares from `stats::anova()`.}
+#'       fitted model object. For an `aov` object this gives the sequential
+#'       sums-of-squares, as in `stats::anova()`. For an `lm` object it gives
+#'       the table of coefficients instead, so fit the model with `aov()`
+#'       when Type I sums of squares are wanted.}
 #'     \item{Type II & III}{Calculated with [car::Anova()]—using
 #'       `type = 'II'` or `type = 'III'`—and the resulting object is then converted
 #'       to a tibble via [broom::tidy()].}
@@ -829,7 +834,7 @@ tidy_anova_ssq <- function(model, type = c("II", "I", "III"), ...) {
 #' Format an individual term’s F-test from a tidy ANOVA tibble
 #'
 #' Produces an APA-style string of the form
-#' `"F(df1, df2) = f-value, p = .xxx"` for any term in a tibble
+#' `"F(df1, df2) = f-value, p = x.xxx"` for any term in a tibble
 #' created by [tidy_anova_ssq()].
 #' The numerator degrees of freedom and F statistic come from the
 #' requested term’s row; the denominator degrees of freedom come from the
@@ -837,13 +842,13 @@ tidy_anova_ssq <- function(model, type = c("II", "I", "III"), ...) {
 #'
 #' @param anova_tbl A tibble returned by [tidy_anova_ssq()].
 #' Must contain columns `term`, `df`, `statistic`, and `p.value`.
-#' @param term Character scalar. A value that appears in
+#' @param term_name Character scalar. A value that appears in
 #'   `anova_tbl$term`; identifies which F-test to report.
 #' @param digits Integer; number of decimal places to show for the
 #'   F statistic.  Defaults to 2.
 #'
 #' @return A length-one character vector such as
-#'   `"F(4, 72) = 3.52, p = .011"`.
+#'   `"F(4, 72) = 3.52, p = 0.011"`.
 #'
 #' @details
 #' \describe{

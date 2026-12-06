@@ -11,15 +11,15 @@ A data frame with 6068 observations from 9 variables.
 \item{gender}{Binary variable indicating the subject's sex: \code{male} or \code{female}.}
 \item{height}{Height in centimeters.}
 \item{weight}{Weight in kilograms.}
-\item{handedness}{Categorical variable indicating if the person is left, or right handed, or both.}
+\item{handedness}{Categorical variable indicating if the person is left handed (\code{left}), right handed (\code{right}), or uses either hand (\code{either}).}
 \item{age}{Age in years}
 \item{race}{Race, with categories like \code{white}, \code{black}, \code{hispanic}.}
 \item{height_tercile}{The tercile of the person's height.}
-\item{age_tercile}{The tercile of the person's weight.}
+\item{age_tercile}{The tercile of the person's age.}
 }
 }
 \source{
-This data is a transformed version of data sets obtained the \href{https://www.openlab.psu.edu/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
+This data is a transformed version of data sets obtained from the \href{https://www.openlab.psu.edu/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
 }
 \description{
 Data on the height, weight, handedness from men and women of different ages and different races.

@@ -22,13 +22,13 @@ A tibble with three numeric columns:
 }
 \description{
 Extracts the in-sample coefficient of determination (\eqn{R^{2}}) from a
-fitted \code{\link[stats]{lm}} model and appends an exact two-sided
-confidence interval obtained by inverting the non-central \(F\) distribution.
+fitted \code{\link[stats]{lm}} model and appends a two-sided
+confidence interval.
 }
 \details{
-Internally the function calls \code{\link[performance]{r2}} with
-\code{ci_method = "analytical"}, which yields the Clopper–Pearson–type
-limits.
+Internally the function calls \code{\link[performance]{r2}}, which
+obtains the interval by inverting the sampling distribution of
+\eqn{R^{2}} under the assumption of normally distributed predictors.
 The point estimate and limits are reshaped into a one-row tibble for
 convenient downstream use.
 }

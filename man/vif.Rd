@@ -10,7 +10,7 @@ vif(model)
 \item{model}{An object of class \code{"lm"}.}
 }
 \value{
-A tibble with one row per model term and two numeric columns:
+A tibble with one row per model term and two columns:
 \describe{
 \item{\code{term}}{the name of the predictor or interaction term}
 \item{\code{vif}}{the corresponding variance inflation factor}

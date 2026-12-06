@@ -7,9 +7,9 @@
 qqnormplot(var, data)
 }
 \arguments{
-\item{var}{The variable to be compared to the}
+\item{var}{The variable to be compared to the normal distribution.}
 
-\item{data}{The data frame contain the variable}
+\item{data}{The data frame containing the variable.}
 }
 \value{
 A ggplot object

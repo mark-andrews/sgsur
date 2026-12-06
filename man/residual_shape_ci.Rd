@@ -18,7 +18,9 @@ residual_shape_ci(model, reps = 10000, level = 0.95, seed = NULL)
 \value{
 A tibble with two rows and columns:
 \code{measure} (\code{"skewness"} or \code{"kurtosis"}),
-\code{estimate}, \code{lower}, \code{upper}, \code{n}, \code{reps}, \code{level}.
+\code{estimate}, \code{lower}, \code{upper}.
+Kurtosis is raw kurtosis (3 for a normal distribution); see
+\code{\link{kurtosis}}.
 }
 \description{
 Computes bootstrap percentile confidence intervals for the skewness

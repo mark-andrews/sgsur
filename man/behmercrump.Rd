@@ -7,12 +7,14 @@
 A data frame with 228 rows and 4 variables
 \describe{
 \item{\code{subject}}{(factor) Identifier of participant in experiment.}
-\item{\code{keyboard}}{(factor) Experiment condition indicating if the keyboard visible or occluded.}
-\item{\code{condition}}{(factor) The experimental condition that determined the type of stimulus that was displayed: either a normal English word (normal) or a
-random string of letters (random) or a random string of letters with
-typical English letter bigrams.}
-\item{\code{log_rt}}{(numeric) The natural
-logarithm of the time to type the first letter on each trial.} }
+\item{\code{keyboard}}{(factor) Experiment condition indicating if the keyboard was visible (\code{visible}) or occluded (\code{covered}).}
+\item{\code{condition}}{(factor) The experimental condition that determined the type of stimulus that was displayed: either a normal English word (\code{normal}), a
+nonword made of letter bigrams that are typical in English (\code{bigrams}), or a
+random string of letters (\code{random}).}
+\item{\code{log_rt}}{(numeric) The natural logarithm of the participant's
+mean time (in milliseconds) to type the first letter, averaged over the
+correctly typed trials in that condition (trials with times of 5000 ms or
+more excluded).} }
 }
 \source{
 The original raw data are available on \href{https://github.com/CrumpLab/statistics/blob/master/data/exp1_BehmerCrumpAPP.csv}{GitHub} under a CC-BY-SA-4.0 licence. The published paper is available at \href{https://link.springer.com/article/10.3758/s13414-017-1389-3}{https://link.springer.com/article/10.3758/s13414-017-1389-3}.
@@ -26,7 +28,8 @@ letters in length. For all participants, there were two conditions. In one condi
 keyboard was visible as normal. In the other condition, the keyboard was
 occluded. On each trial, the time in milliseconds taken to type the first
 letter was recorded. Only trials where the word was correctly typed are
-recorded in this data set.
+used, and each row gives one participant's average over those trials in
+one condition.
 }
 \details{
 This data is taken from Experiment 1 that is described in the 2017 paper "Spatial Knowledge during Skilled

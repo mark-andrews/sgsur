@@ -5,14 +5,13 @@
 \alias{nhanes1112}
 \title{NHANES subset for count models (adults, 2011–2012)}
 \format{
-A tibble with columns:
+A tibble with 3361 rows and 5 columns:
 \describe{
-\item{SurveyYr}{Factor. Survey wave; here always \code{"2011_12"}.}
-\item{Age}{Numeric. Age in years (also used as offset in one model).}
+\item{Age}{Integer. Age in years (also used as offset in one model).}
 \item{DaysPhysHlthBad}{Integer. # days physical health was “not good” (last 30 days).}
 \item{AlcoholYear}{Integer. # days drank alcohol in the last year.}
 \item{SexNumPartnLife}{Integer. Lifetime number of sexual partners.}
-\item{SexAge}{Numeric. Age at first sexual intercourse.}
+\item{SexAge}{Integer. Age at first sexual intercourse.}
 }
 }
 \source{
@@ -35,8 +34,9 @@ Created from \pkg{NHANES}::\code{NHANES} with:
 \code{DaysPhysHlthBad},
 \code{AlcoholYear},
 \code{SexNumPartnLife},
-\code{SexAge},
-\code{SurveyYr}.
+\code{SexAge}.
+\item Rows in which \code{DaysPhysHlthBad}, \code{AlcoholYear} and
+\code{SexNumPartnLife} are all missing were removed.
 }
 }
 \examples{

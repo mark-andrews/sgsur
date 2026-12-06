@@ -34,8 +34,9 @@ Given a set of values assumed to sampled independently from a normal distributio
 calculate the p-value for any hypothetical value of the distribution's mean.
 }
 \details{
-The standard deviation of the normal distribution can assumed to be known to have the value of the sample standard deviation.
-If so, the p-value is calculated assuming a normal sampling distribution.
+If the standard deviation of the normal distribution is assumed to be known,
+its value is given by \code{sigma}, and the p-value is calculated assuming a
+normal sampling distribution.
 
 If the standard deviation is not assumed to be known, the p-value is calculated using the t-distribution.
 }

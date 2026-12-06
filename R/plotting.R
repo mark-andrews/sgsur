@@ -5,7 +5,7 @@
 #' colouring point by a third variable, one that is usually, though not
 #' necessarily categorical. Also, it provides the option of placing the line of
 #' best fit on the scatterplot. If points are coloured by a categorical
-#' variable, the a different line of best for each value of the categorical
+#' variable, then a different line of best fit for each value of the categorical
 #' variable is provided.
 #'
 
@@ -13,10 +13,10 @@
 #' @param y A numeric variable in `data`. Its values are plotted on the y axis.
 #' @param data A data frame with the `x` and `y` variables.
 #' @param by An optional variable, usually categorical (factor or
-#'   character), by which the points in the scatterplot are byed and
+#'   character), by which the points in the scatterplot are grouped and
 #'   coloured.
 #' @param best_fit_line A logical variable indicating if the line of best fit
-#'   should shown or not.
+#'   should be shown or not.
 #' @param xlab The label of the x-axis (defaults to the `x` variable name).
 #' @param ylab The label of the y-axis (defaults to the `y` variable name).
 #' @return A `ggplot2::ggplot` object, which may be modified with further `ggplot2`
@@ -187,7 +187,7 @@ tukeyboxplot <- function(y, x, data,
 #'   the values of the `by` variable.
 #' @param position If the `by` variable is provided, there are three ways these
 #'   multiple histograms can be positioned: stacked (`position = 'stack'`), side
-#'   by side (`position = 'dodge'`), superimposed (`position = identity'`).
+#'   by side (`position = 'dodge'`), superimposed (`position = 'identity'`).
 #' @param facet A character string or character vector. If provided, we
 #'   `facet_wrap` (by default) the histogram by the variables. This is
 #'   equivalent to the `facet_wrap(variables)` in `ggplot2`.
@@ -335,7 +335,8 @@ twoway_interaction_plot <- function(model,
 #'
 #' Creates a correlation heatmap from selected numeric variables in a data frame.
 #' You can select variables using tidyselect syntax and optionally annotate each
-#' correlation coefficient with significance stars (***, **, *, ⁰).
+#' correlation coefficient with significance stars (*** for p < 0.001,
+#' ** for p < 0.01, * for p < 0.05).
 #'
 #' @param data A data frame or tibble.
 #' @param ... Tidyselect specification of numeric variables to include, such as `-country`, `c(happiness, hle)`, `where(is.numeric)`, etc.

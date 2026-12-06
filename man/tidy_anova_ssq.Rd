@@ -10,7 +10,7 @@ tidy_anova_ssq(model, type = c("II", "I", "III"), ...)
 \item{model}{An object of class \code{\link{aov}} or \code{\link{lm}}.}
 
 \item{type}{Character string specifying the sums-of-squares type:
-\code{"I"}, \code{"II"}, or \code{"III"} (case-insensitive).
+\code{"I"}, \code{"II"}, or \code{"III"}.
 Defaults to \code{"II"}, in line with many applied-statistics conventions.}
 
 \item{...}{Additional arguments passed to \code{\link[car:Anova]{car::Anova()}} when
@@ -30,8 +30,10 @@ Returns \strong{Type I}, \strong{II}, or \strong{III} sums-of-squares for an \co
 \item \strong{Computation pathway}
 \describe{
 \item{Type I}{Calculated by applying \code{\link[broom:tidy]{broom::tidy()}} directly to the
-fitted model object (\code{aov} or \code{lm}), which reproduces the sequential
-sums-of-squares from \code{stats::anova()}.}
+fitted model object. For an \code{aov} object this gives the sequential
+sums-of-squares, as in \code{stats::anova()}. For an \code{lm} object it gives
+the table of coefficients instead, so fit the model with \code{aov()}
+when Type I sums of squares are wanted.}
 \item{Type II & III}{Calculated with \code{\link[car:Anova]{car::Anova()}}—using
 \code{type = 'II'} or \code{type = 'III'}—and the resulting object is then converted
 to a tibble via \code{\link[broom:tidy]{broom::tidy()}}.}

@@ -17,10 +17,11 @@ A single numeric value \code{max(x) - min(x)}, or \code{NA_real_} when the
 range is undefined.
 }
 \description{
-Computes the distance between the smallest and largest finite values in a
+Computes the distance between the smallest and largest values in a
 numeric vector.  If the vector is empty, contains only \code{NA}s (and
 \code{na.rm = TRUE}), or contains only \code{Inf}/\code{-Inf}, the function returns
-\code{NA_real_}.
+\code{NA_real_}. If it contains a mix of finite and infinite values, the result
+is \code{Inf}.
 }
 \examples{
 get_range(c(3, 10, 7, 4)) # 7

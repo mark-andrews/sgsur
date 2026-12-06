@@ -10,19 +10,19 @@ sprintf_term_fstat(anova_tbl, term_name, digits = 2)
 \item{anova_tbl}{A tibble returned by \code{\link[=tidy_anova_ssq]{tidy_anova_ssq()}}.
 Must contain columns \code{term}, \code{df}, \code{statistic}, and \code{p.value}.}
 
+\item{term_name}{Character scalar. A value that appears in
+\code{anova_tbl$term}; identifies which F-test to report.}
+
 \item{digits}{Integer; number of decimal places to show for the
 F statistic.  Defaults to 2.}
-
-\item{term}{Character scalar. A value that appears in
-\code{anova_tbl$term}; identifies which F-test to report.}
 }
 \value{
 A length-one character vector such as
-\code{"F(4, 72) = 3.52, p = .011"}.
+\code{"F(4, 72) = 3.52, p = 0.011"}.
 }
 \description{
 Produces an APA-style string of the form
-\code{"F(df1, df2) = f-value, p = .xxx"} for any term in a tibble
+\code{"F(df1, df2) = f-value, p = x.xxx"} for any term in a tibble
 created by \code{\link[=tidy_anova_ssq]{tidy_anova_ssq()}}.
 The numerator degrees of freedom and F statistic come from the
 requested term’s row; the denominator degrees of freedom come from the

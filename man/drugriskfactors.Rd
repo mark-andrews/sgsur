@@ -43,7 +43,7 @@ Last Day".}
 \item{\code{lsd}}{(ordinal) Respondent's LSD (lysergic acid diethylamide) consumption. }
 \item{\code{meth}}{(ordinal) Respondent's methadone consumption. Note that is methadone, and not methamphetamine.}
 \item{\code{mushrooms}}{(ordinal) Respondent's psilocybin mushrooms consumption. }
-\item{\code{nicotine}}{(ordinal) Respondent's nicontine consumption. }
+\item{\code{nicotine}}{(ordinal) Respondent's nicotine consumption. }
 \item{\code{semer}}{(ordinal) Respondent's "semeron" consumption. Semeron is a fictitious drug that was used to identify over-claimers. }
 \item{\code{vsa}}{(ordinal) Respondent's  volatile substance abuse (solvents etc) consumption.}
 }
@@ -70,7 +70,7 @@ consumption (quantified)" in the UCI Machine Learning Repository}. That
 dataset is the dataset that accompanies the Fehrman et al (2017) paper.
 However, most of the variables in that dataset were recoded from their
 original values by converting them into standardized real numbers. Details
-of the original values of all variables
+of the original values of all variables are given on the
 \href{https://archive.ics.uci.edu/ml/datasets/Drug+consumption+\%28quantified\%29#}{UCI
 Machine Learning Repository webpage}, and also in the codebook named
 "36536-0001-Codebook.pdf" available from

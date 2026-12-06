@@ -23,5 +23,5 @@ A ggplot object
 Plot the likelihood function of a binomial model
 }
 \examples{
-binomial_likelihood(250, 135)
+binomial_likelihood_plot(135, 250)
 }

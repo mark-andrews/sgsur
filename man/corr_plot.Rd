@@ -23,7 +23,8 @@ A \code{ggplot2} heatmap of pairwise correlations in the lower triangle.
 \description{
 Creates a correlation heatmap from selected numeric variables in a data frame.
 You can select variables using tidyselect syntax and optionally annotate each
-correlation coefficient with significance stars (***, **, *, ⁰).
+correlation coefficient with significance stars (*** for p < 0.001,
+** for p < 0.01, * for p < 0.05).
 }
 \examples{
 corr_plot(whr2024, -country)

@@ -30,6 +30,9 @@ Rows with missing values in any of the four variables were removed.
 Scores are the PISA plausible-value based estimates as provided by
 \pkg{learningtower}.
 }
+\examples{
+summary(pisa2022uk)
+}
 \seealso{
 \code{\link{pisa}} for aggregated country-by-year summaries.
 }

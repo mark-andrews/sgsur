@@ -47,10 +47,12 @@ to_fixed_digits <- function(data, ..., .digits = 3) {
 #' @param data  A data frame / tibble.
 #' @param ...   Tidy-select expression(s) that pick the columns to rescale.
 #'              If omitted, *all* numeric columns are standardised.
+#'              Columns with zero or undefined standard deviation are left
+#'              unchanged.
 #'
 #' @return A data frame of the same class as `data`.
 #' @examples
-#' # Format all numeric columns to 3 decimal places
+#' # Standardise all numeric columns
 #' mtcars_df <- tibble::as_tibble(mtcars)
 #' re_scale(mtcars_df)
 #'

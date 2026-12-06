@@ -17,7 +17,7 @@ A one-row tibble with columns
 \item{\code{fstat}}{Model \eqn{F}-statistic.}
 \item{\code{num_df}}{Numerator degrees of freedom.}
 \item{\code{den_df}}{Denominator (residual) degrees of freedom.}
-\item{\code{p_value}}{Two-sided \emph{p}-value for the overall \eqn{F} test.}
+\item{\code{p_value}}{Upper-tail \emph{p}-value for the overall \eqn{F} test.}
 }
 }
 \description{

@@ -12,7 +12,8 @@ beta_summary(alpha, beta)
 \item{beta}{Second shape parameter of the Beta distribution}
 }
 \value{
-A list with summary statistics of the Beta distribution
+A named numeric vector with the mean (\code{mean}) and standard
+deviation (\code{sd}) of the Beta distribution.
 }
 \description{
 Summary statistics of a Beta distribution

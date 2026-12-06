@@ -3,14 +3,15 @@
 \docType{data}
 \name{whr2025}
 \alias{whr2025}
-\title{World Happiness Report 2025 cross-section (survey year 2023)}
+\title{World Happiness Report cross-section (Our World in Data year 2023)}
 \format{
 A tibble with \strong{139 rows} (one per country) and \strong{6 variables}
 \describe{
 \item{country}{Country or territory name.}
 \item{iso3c}{Three-letter ISO-3166 country code.}
-\item{happiness}{Average Cantril-ladder score for 2022 – 2024, reported by WHR as 2023.}
-\item{gdp}{GDP per capita, PPP, constant-2021 international $.}
+\item{happiness}{Average Cantril-ladder score for survey years 2021 – 2023,
+as published in the \emph{World Happiness Report 2024}.}
+\item{gdp}{GDP per capita, PPP, constant-2021 international $, for 2023.}
 \item{lgdp}{Logarithm, base 10, of \code{gdp}.}
 \item{income}{Ordered factor with three levels: \code{low}, \code{medium}, \code{high}
 (terciles of \code{gdp}).}
@@ -23,9 +24,12 @@ See \code{\link{owidwhr}}.
 whr2025
 }
 \description{
-\code{whr2025} is a single-year slice of \code{\link{owidwhr}}, keeping the observations
-labelled \strong{2023} that feed the headline ranking in the \emph{World Happiness
-Report 2025}.  An ordered factor \code{income} classifies countries into GDP
+\code{whr2025} is a single-year slice of \code{\link{owidwhr}}, keeping the
+observations labelled \strong{2023}. Despite the name, which is kept for
+consistency with the textbook, the life-satisfaction scores are those
+published in the \emph{World Happiness Report 2024}: averages of survey data from
+2021 to 2023 (see \code{\link{owidwhr}}). GDP per capita is for 2023.
+An ordered factor \code{income} classifies countries into GDP
 terciles (\emph{low < medium < high}) for quick, colour-friendly graphics.
 }
 \examples{

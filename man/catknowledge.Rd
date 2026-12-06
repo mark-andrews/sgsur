@@ -9,7 +9,7 @@ A data frame with 72 rows and 4 variables
 \item{\code{id}}{(factor) Identifier of participant (a 12 month old infant) in experiment.}
 
 \item{\code{category}}{(factor) Between subjects experimental condition indicating if the
-objects were visible or occluded.}
+objects were from \code{familiar} or \code{unfamiliar} categories.}
 
 \item{\code{change}}{(factor) The within-subjects experimental condition
 that describes how the stimulus object changes, with values \code{no} (no change
@@ -22,7 +22,7 @@ frontocentral sites following modifications in a stimulus's appearance.}
 }
 }
 \source{
-The original raw data set is publicly available on the Open Science Foundation at \href{https://osf.io/652cp/}{https://osf.io/652cp/}.
+The original raw data set is publicly available on the Open Science Framework at \href{https://osf.io/652cp/}{https://osf.io/652cp/}.
 }
 \description{
 Infants (n=24) were divided into two experimental condition
@@ -31,7 +31,7 @@ balls, bottles, cars). The other group (n=12) were shown objects of
 unfamiliar categories (e.g., feather, guitar, hedgehog). In both groups, on
 each experimental trial, the object was occluded and when it reappeared it
 was either unchanged, changed for a different object of the same category,
-or change for an object of a different category. The research focus of the
+or changed for an object of a different category. The research focus of the
 experiment was the extent to which the change (or lack of change) affected
 the amplitude of the negative central wave (Nc) event related potential
 (ERP), which is believed to be a signal of change detection in infants.

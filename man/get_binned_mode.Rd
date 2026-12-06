@@ -16,14 +16,14 @@ get_binned_mode(data, var, n_bins = 10)
 \value{
 A tibble with two columns:
 \describe{
-\item{\code{var}}{the midpoint of the bin with the highest count;}
+\item{\code{var}}{the mean of the observations in the bin with the highest count;}
 \item{\code{count}}{the number of observations in that bin.}
 }
 }
 \description{
 \code{get_binned_mode()} divides a numeric variable into equal-width bins
 (default = 10), counts the observations in each bin, and returns the
-midpoint of the fullest bin.  This illustrates why the mode is usually
+mean of the observations in the fullest bin.  This illustrates why the mode is usually
 unhelpful for truly continuous data: the result depends entirely on how
 you choose the bins.
 }

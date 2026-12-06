@@ -29,7 +29,7 @@ get_mode <- function(data, var) {
 #'
 #' `get_binned_mode()` divides a numeric variable into equal-width bins
 #' (default = 10), counts the observations in each bin, and returns the
-#' midpoint of the fullest bin.  This illustrates why the mode is usually
+#' mean of the observations in the fullest bin.  This illustrates why the mode is usually
 #' unhelpful for truly continuous data: the result depends entirely on how
 #' you choose the bins.
 #'
@@ -39,7 +39,7 @@ get_mode <- function(data, var) {
 #'
 #' @return A tibble with two columns:
 #' \describe{
-#'   \item{`var`}{the midpoint of the bin with the highest count;}
+#'   \item{`var`}{the mean of the observations in the bin with the highest count;}
 #'   \item{`count`}{the number of observations in that bin.}
 #' }
 #'
@@ -73,10 +73,11 @@ get_binned_mode <- function(data, var, n_bins = 10) {
 
 #' Range width (max minus min)
 #'
-#' Computes the distance between the smallest and largest finite values in a
+#' Computes the distance between the smallest and largest values in a
 #' numeric vector.  If the vector is empty, contains only `NA`s (and
 #' `na.rm = TRUE`), or contains only `Inf`/`-Inf`, the function returns
-#' `NA_real_`.
+#' `NA_real_`. If it contains a mix of finite and infinite values, the result
+#' is `Inf`.
 #'
 #' @param x      Numeric vector.
 #' @param na.rm  Logical; if `TRUE` (default) remove `NA` values before
@@ -173,8 +174,7 @@ itr <- function(x, na.rm = FALSE, type = 7, ...) {
 #'   distribution maps to 0.  Defaults to `FALSE` (raw kurtosis).
 #'
 #' @return A single numeric value: raw kurtosis by default, excess
-#'   kurtosis when `excess = TRUE`.  Returns `NA_real_` if the vector
-#'   has fewer than four non‐missing observations.
+#'   kurtosis when `excess = TRUE`.
 #'
 #' @details
 #' *Raw* kurtosis equals 3 for a normal distribution.

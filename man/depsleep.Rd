@@ -6,7 +6,7 @@
 \alias{depsleep}
 \title{NHANES: Depressed Mood, Sleep, and Work (Adults 18+)}
 \format{
-A tibble with 3 variables:
+A tibble with 6400 rows and 3 variables:
 \describe{
 \item{Depressed}{Ordered factor with levels
 \code{None < Several < Most}, indicating how often in the past 30 days

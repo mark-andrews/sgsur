@@ -4,15 +4,16 @@
 \alias{mathplacement}
 \title{Scores from a Mathematics Placement Exam}
 \format{
-A data frame with 2696 rows and 1 variable
+A data frame with 2661 rows and 1 variable
 \describe{
 \item{\code{score}}{(numeric) Score on exam}
 }
 }
 \source{
-This data set is a subset of the \code{MathPlacement} data set in the \href{https://cran.r-project.org/package=Stat2Data}{\code{Stats2Data} R package}.
-Specifically, the \code{score} variable is the the \code{PlcmtScore} variable from \code{MathPlacement}.
+This data set is a subset of the \code{MathPlacement} data set in the \href{https://cran.r-project.org/package=Stat2Data}{\code{Stat2Data} R package}.
+Specifically, the \code{score} variable is the \code{PlcmtScore} variable from \code{MathPlacement},
+with the 35 missing values removed.
 }
 \description{
-Scores on a mathematics placement exam in an unnaned liberal arts college, presumably in the US.
+Scores on a mathematics placement exam in an unnamed liberal arts college, presumably in the US.
 }

@@ -26,9 +26,16 @@ can be specified. If \code{red_proportion} is specified, then
 \code{red} and \code{black} will be ignored.}
 
 \item{observed_red}{The number of red marbles in a sample. This
-is optional. TODO more documentation here please}
+is optional, and is used only when \code{red_proportion} is specified.}
 
 \item{replace}{Is the sampling with or without replacement?}
+}
+\value{
+A data frame with one row for each possible number of red marbles
+in the sample, giving the numbers of red (\code{red}) and black (\code{black})
+marbles and the probability of that outcome (\code{prob}). If \code{observed_red}
+and \code{red_proportion} are given, a logical column \code{as_or_more_extreme}
+is included instead of the intermediate calculations.
 }
 \description{
 The exact sampling distribution for an urn problem

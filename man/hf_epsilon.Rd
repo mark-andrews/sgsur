@@ -6,6 +6,14 @@
 \usage{
 hf_epsilon(Sigma, n)
 }
+\arguments{
+\item{Sigma}{A sample covariance matrix.}
+
+\item{n}{The number of subjects.}
+}
+\value{
+The epsilon-tilde sphericity correction factor.
+}
 \description{
 Calculates the Huynh-Feldt epsilon-tilde factor for correcting sphericity.
 This appeared in Huynh & Feldt (1976).

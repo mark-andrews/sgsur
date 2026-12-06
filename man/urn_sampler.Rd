@@ -2,8 +2,7 @@
 % Please edit documentation in R/urns.R
 \name{urn_sampler}
 \alias{urn_sampler}
-\title{Sample red and black marbles from an urn of marbles
-#'}
+\title{Sample red and black marbles from an urn of marbles}
 \usage{
 urn_sampler(
   red = 50,
@@ -23,6 +22,8 @@ urn_sampler(
 
 \item{sample_size}{The number of marbles to draw from the urn.}
 
+\item{red_proportion, urn_size}{Currently unused.}
+
 \item{replace}{Is the sampling with or without replacement?}
 
 \item{repetitions}{The number of repetitions of this sampling to be done.}
@@ -32,14 +33,17 @@ return a data frame of the number of times each combination of red and
 black marbles occur in the samples.}
 }
 \value{
-A data frame with two columns: \code{n_red} and \code{n_black}, which give the
-number of red and black marbles, respectively, in the sample of size
-\code{sample_size}. Each row of the data frame gives the results of the
-repetition of this experiment.
+If \code{tally = FALSE} and \code{repetitions > 1}, a data frame with two
+columns, \code{red} and \code{black}, which give the number of red and black
+marbles, respectively, in the sample of size \code{sample_size}. Each row
+gives the result of one repetition. If \code{repetitions = 1}, a named vector
+with elements \code{red} and \code{black}. If \code{tally = TRUE}, a data frame with one
+row per observed combination of \code{red} and \code{black}, giving the number of
+repetitions with that combination (\code{tally}) and its relative frequency
+(\code{prob}).
 }
 \description{
 Sample red and black marbles from an urn of marbles
-#'
 }
 \examples{
 urn_sampler(repetitions = 5)

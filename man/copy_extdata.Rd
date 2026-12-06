@@ -22,7 +22,7 @@ an error or warning.
 }
 \description{
 This helper lets users experiment with the small demo files that ship
-with \strong{sgsur} (or any other package) without asking them to locate the
+with \strong{sgsur} without asking them to locate the
 installation directory.  It looks for \code{filename} inside the package’s
 \emph{inst/extdata} folder, checks a few safety conditions, then copies the
 file to \code{getwd()}.
@@ -48,14 +48,14 @@ The call aborts with an informative error when
 tmp <- tempdir()
 old <- setwd(tmp)
 
-copy_extdata("survey.csv") # writes survey.csv into tempdir()
-readr::read_csv("survey.csv") # inspect its contents
-
-unlink("survey.csv") # clean up
-setwd(old)
+copy_extdata("screensurvey.csv") # writes screensurvey.csv into tempdir()
+readr::read_csv("screensurvey.csv") # inspect its contents
 
 ## overwrite protection --------------------------------------------
-copy_extdata("survey.csv") # first copy
-copy_extdata("survey.csv", overwrite = TRUE) # replace it silently
+# copy_extdata("screensurvey.csv") would now stop with an error
+copy_extdata("screensurvey.csv", overwrite = TRUE) # replace it
+
+unlink("screensurvey.csv") # clean up
+setwd(old)
 
 }

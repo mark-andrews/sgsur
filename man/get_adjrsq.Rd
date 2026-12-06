@@ -23,14 +23,14 @@ A tibble with three numeric columns:
 \description{
 Retrieves the adjusted coefficient of determination (\eqn{R^{2}_{\text{adj}}})
 from a fitted \code{\link[stats]{lm}} model and attaches a two-sided
-confidence interval based on inversion of the non-central
-\emph{F} distribution.
+confidence interval.
 }
 \details{
-The function is a light wrapper around
-\code{\link[performance]{r2}(ci_method = "analytical")}, which computes
-both the point estimate and an exact Clopper–Pearson-type interval for the
-population value.
+The function is a light wrapper around \code{\link[performance]{r2}},
+which computes the interval by applying to the adjusted \eqn{R^{2}} the
+same inversion of the sampling distribution of \eqn{R^{2}} that is used
+by \code{\link{get_rsq}}. The interval should therefore be regarded as
+approximate.
 Results are returned as a one-row tibble for tidy downstream processing.
 }
 \examples{
