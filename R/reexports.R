@@ -14,10 +14,6 @@ effectsize::hedges_g
 #' @export
 effectsize::cohens_d
 
-#' @importFrom car leveneTest
-#' @export
-car::leveneTest
-
 #' @importFrom broom tidy
 #' @export
 broom::tidy
@@ -33,18 +29,6 @@ broom::glance
 #' @importFrom emmeans emmeans
 #' @export
 emmeans::emmeans
-
-#' @importFrom afex aov_car
-#' @export
-afex::aov_car
-
-#' @importFrom afex nice
-#' @export
-afex::nice
-
-#' @importFrom lmerTest lmer
-#' @export
-lmerTest::lmer
 
 #' @import broom.mixed
 NULL

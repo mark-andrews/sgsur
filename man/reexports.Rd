@@ -7,14 +7,10 @@
 \alias{skewness}
 \alias{hedges_g}
 \alias{cohens_d}
-\alias{leveneTest}
 \alias{tidy}
 \alias{augment}
 \alias{glance}
 \alias{emmeans}
-\alias{aov_car}
-\alias{nice}
-\alias{lmer}
 \alias{multinom}
 \alias{glm.nb}
 \alias{polr}
@@ -26,17 +22,11 @@ These objects are imported from other packages. Follow the links
 below to see their documentation.
 
 \describe{
-  \item{afex}{\code{\link[afex:aov_car]{aov_car()}}, \code{\link[afex:nice]{nice()}}}
-
   \item{broom}{\code{\link[broom:augment]{augment}}, \code{\link[broom:glance]{glance}}, \code{\link[broom:tidy]{tidy}}}
-
-  \item{car}{\code{\link[car:leveneTest]{leveneTest()}}}
 
   \item{effectsize}{\code{\link[effectsize:cohens_d]{cohens_d()}}, \code{\link[effectsize:hedges_g]{hedges_g()}}}
 
   \item{emmeans}{\code{\link[emmeans:emmeans]{emmeans()}}}
-
-  \item{lmerTest}{\code{\link[lmerTest:lmer]{lmer()}}}
 
   \item{MASS}{\code{\link[MASS:glm.nb]{glm.nb()}}, \code{\link[MASS:polr]{polr()}}}
 
