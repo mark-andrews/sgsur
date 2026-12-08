@@ -1,9 +1,14 @@
 Package: sgsur
-Title: Tools and Datasets to Accompany SGSUR Textbook
-Version: 0.0.0.9000
+Title: Datasets and Tools for a Student's Guide to Statistics Using R
+Version: 0.1.0
 Authors@R: 
-    person("Mark", "Andrews", , "mark.andrews@ntu.ac.uk", role = c("aut", "cre"))
-Description: Tools and datasets that are used in the textbook "A Student's Guide to Statistics Using R" by Mark Andrews & Lucy V. Justice (2026), SAGE.
+    person("Mark", "Andrews", , "mark.andrews@ntu.ac.uk", role = c("aut", "cre", "cph"))
+Description: Datasets and functions used in the textbook "A Student's Guide to
+    Statistics Using R", published by SAGE, by Andrews and Justice (2026)
+    <ISBN:9781529601992>. The functions cover descriptive statistics,
+    sampling distributions, inference for proportions and normal means,
+    Bayesian inference for binomial proportions, linear, generalized linear
+    and multilevel regression, analysis of variance, and plots for each.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
