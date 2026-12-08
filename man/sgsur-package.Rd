@@ -6,7 +6,7 @@
 \alias{sgsur-package}
 \title{sgsur: Datasets and Tools for a Student's Guide to Statistics Using R}
 \description{
-Datasets and functions used in the textbook "A Student's Guide to Statistics Using R", published by SAGE, by Andrews and Justice (2026) <ISBN:9781529601992>. The functions cover descriptive statistics, sampling distributions, inference for proportions and normal means, Bayesian inference for binomial proportions, linear, generalized linear and multilevel regression, analysis of variance, and plots for each.
+Datasets and functions used in the textbook by Andrews and Justice (2026) <ISBN:9781529601992>, "A Student's Guide to Statistics Using R", published by SAGE. The functions cover descriptive statistics, sampling distributions, inference for proportions and normal means, Bayesian inference for binomial proportions, linear, generalized linear and multilevel regression, analysis of variance, and plots for each.
 }
 \author{
 \strong{Maintainer}: Mark Andrews \email{mark.andrews@ntu.ac.uk} [copyright holder]

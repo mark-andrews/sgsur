@@ -30,9 +30,9 @@ it is about to install, or a friendly message if everything is already
 present.
 }
 \examples{
-\dontrun{
-# After installing sgsur:
-sgsur::install_extras()
+# Installs packages, so it is run only when called interactively
+if (interactive()) {
+  install_extras()
 }
 
 }

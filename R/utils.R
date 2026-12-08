@@ -21,9 +21,9 @@
 #'   the character vector of packages that were requested for installation.
 #'
 #' @examples
-#' \dontrun{
-#' # After installing sgsur:
-#' sgsur::install_extras()
+#' # Installs packages, so it is run only when called interactively
+#' if (interactive()) {
+#'   install_extras()
 #' }
 #'
 #' @seealso \code{\link[utils]{install.packages}},
