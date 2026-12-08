@@ -11,7 +11,7 @@
 #'   \item{country}{Character. Three‑letter country/jurisdiction code (ISO3 where possible; some PISA special codes).}
 #'   \item{country_name}{Character. English country/jurisdiction name.}
 #'   \item{gender}{Factor with levels \code{"female"} and \code{"male"}.}
-#'   \item{math}{Numeric. Mean mathematics score for that group (OECD scale, mean ≈ 500, SD ≈ 100).}
+#'   \item{math}{Numeric. Mean mathematics score for that group (OECD scale, mean about 500, SD about 100).}
 #'   \item{read}{Numeric. Mean reading score.}
 #'   \item{science}{Numeric. Mean science score.}
 #' }

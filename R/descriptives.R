@@ -189,13 +189,13 @@ itr <- function(x, na.rm = FALSE, type = 7, ...) {
 #' @examples
 #' library(dplyr)
 #'
-#' # Raw kurtosis (normal ≈ 3)
+#' # Raw kurtosis (3 for a normal distribution)
 #' summarise(whr2025,
 #'   raw_kurt_happiness = kurtosis(happiness),
 #'   raw_kurt_gdp       = kurtosis(gdp)
 #' )
 #'
-#' # Excess kurtosis (normal ≈ 0)
+#' # Excess kurtosis (0 for a normal distribution)
 #' summarise(whr2025,
 #'   excess_kurt_happiness = kurtosis(happiness, excess = TRUE),
 #'   excess_kurt_gdp       = kurtosis(gdp, excess = TRUE)
