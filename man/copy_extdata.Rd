@@ -2,36 +2,47 @@
 % Please edit documentation in R/utils.R
 \name{copy_extdata}
 \alias{copy_extdata}
-\title{Copy a file from \emph{inst/extdata} into the working directory}
+\title{Copy a file from \emph{inst/extdata} into a directory}
 \usage{
-copy_extdata(filename, overwrite = FALSE)
+copy_extdata(filename, dir, overwrite = FALSE)
 }
 \arguments{
 \item{filename}{A single character string giving the exact path to the
 resource within \emph{inst/extdata}.  Sub-directories are allowed, e.g.
 \code{"csv/demo.csv"} or \code{"images/logo.png"}.}
 
+\item{dir}{The directory to copy the file into.  If missing, the working
+directory is used after the user confirms, in interactive sessions only.}
+
 \item{overwrite}{Should an existing target file be replaced?  Defaults to
 \code{FALSE}, in which case the function stops rather than overwrite data.}
 }
 \value{
 Invisibly returns a logical scalar: \code{TRUE} when the copy succeeded
-and \code{FALSE} otherwise.  The function is called for its side effect of
-writing a file; on success it prints a short message, on failure it raises
-an error or warning.
+and \code{FALSE} otherwise, including when the user declines to copy.  The
+function is called for its side effect of writing a file; on success it
+prints a short message, on failure it raises an error or warning.
 }
 \description{
 This helper lets users experiment with the small demo files that ship
 with \strong{sgsur} without asking them to locate the
-installation directory.  It looks for \code{filename} inside the package’s
+installation directory.  It looks for \code{filename} inside the package's
 \emph{inst/extdata} folder, checks a few safety conditions, then copies the
-file to \code{getwd()}.
+file to \code{dir}.
 }
 \details{
+If \code{dir} is not given, the file is copied to the working directory, but
+only in an interactive session and only after the user confirms.  In a
+non-interactive session, such as a script run with \code{Rscript} or a
+document being rendered, \code{dir} must be given, and \code{dir = "."} copies the
+file to the working directory without asking.
+
 The call aborts with an informative error when
 \itemize{
-\item the requested file is not present in \emph{extdata}, or
-\item a file of the same name already exists in the working directory and
+\item the requested file is not present in \emph{extdata},
+\item \code{dir} is not given in a non-interactive session,
+\item \code{dir} is not an existing directory, or
+\item a file of the same name already exists in \code{dir} and
 \code{overwrite = FALSE}.
 }
 }
@@ -46,16 +57,13 @@ The call aborts with an informative error when
 \examples{
 ## copy the example CSV that ships with the package -----------------
 tmp <- tempdir()
-old <- setwd(tmp)
-
-copy_extdata("screensurvey.csv") # writes screensurvey.csv into tempdir()
-readr::read_csv("screensurvey.csv") # inspect its contents
+copy_extdata("screensurvey.csv", dir = tmp)
+head(read.csv(file.path(tmp, "screensurvey.csv"))) # inspect its contents
 
 ## overwrite protection --------------------------------------------
-# copy_extdata("screensurvey.csv") would now stop with an error
-copy_extdata("screensurvey.csv", overwrite = TRUE) # replace it
+# copy_extdata("screensurvey.csv", dir = tmp) would now stop with an error
+copy_extdata("screensurvey.csv", dir = tmp, overwrite = TRUE) # replace it
 
-unlink("screensurvey.csv") # clean up
-setwd(old)
+unlink(file.path(tmp, "screensurvey.csv")) # clean up
 
 }

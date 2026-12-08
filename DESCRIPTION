@@ -25,7 +25,8 @@ Suggests:
     readxl,
     styler,
     testthat (>= 3.0.0),
-    tidyverse
+    tidyverse,
+    withr
 Depends: 
     R (>= 4.5.0)
 LazyData: true
