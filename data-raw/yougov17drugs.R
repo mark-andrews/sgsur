@@ -19,7 +19,7 @@ response_levels <- c("I have taken illegal drugs frequently and still do",
                      "I have taken illegal drugs occasionally and still do",
                      "I have taken illegal drugs occasionally but have now stopped completely",
                      "I have only taken illegal drugs once or twice",
-                     "I’ve never taken any illegal drugs",
+                     "I've never taken any illegal drugs",
                      "Not sure",
                      "Prefer not to say")
 
@@ -32,7 +32,7 @@ I have taken illegal drugs occasionally and still do;11;13;9;9;11;13;12;12;16;6;
 I have taken illegal drugs occasionally but have now stopped completely;6;6;7;3;5;10;4;4;10;3;7;10;5;8;9;6;5;8;3
 I have only taken illegal drugs once or twice;14;15;14;12;12;19;12;10;20;12;14;17;17;12;12;15;17;13;13
 TOTAL TAKEN ILLEGAL DRUGS;20;21;21;15;17;29;16;14;30;15;21;27;22;20;21;21;22;21;16
-I’ve never taken any illegal drugs;57;55;59;68;60;44;67;62;36;69;58;51;55;59;49;61;56;56;58
+I've never taken any illegal drugs;57;55;59;68;60;44;67;62;36;69;58;51;55;59;49;61;56;56;58
 Not sure;2;2;2;1;2;2;0;1;3;3;3;1;1;3;3;1;3;1;1
 Prefer not to say;3;3;3;3;4;2;1;6;2;5;3;2;3;3;9;2;3;2;1"), 
            delim=';') %>% 
