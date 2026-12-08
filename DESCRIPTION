@@ -8,9 +8,19 @@ License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
+    brms,
+    ggExtra,
+    haven,
+    here,
     lme4,
+    modelr,
+    posterior,
+    pwr,
     readr (>= 2.0.2),
-    testthat (>= 3.0.0)
+    readxl,
+    styler,
+    testthat (>= 3.0.0),
+    tidyverse
 Depends: 
     R (>= 4.5.0)
 LazyData: true
