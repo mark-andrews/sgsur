@@ -16,3 +16,8 @@ The epsilon-hat sphericity correction factor.
 Calculates the Greenhouse & Geisser epsilon-hat factor for correction of sphericity.
 This appeared in Geisser, S., & Greenhouse, S. W. (1958), and Greenhouse & Geisser (1959).
 }
+\examples{
+# Stress scores of the same participants at three times
+Sigma <- cov(mindfulness[, c("pss_before", "pss_after", "pss_followup")])
+gg_epsilon(Sigma)
+}

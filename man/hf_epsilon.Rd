@@ -18,3 +18,8 @@ The epsilon-tilde sphericity correction factor.
 Calculates the Huynh-Feldt epsilon-tilde factor for correcting sphericity.
 This appeared in Huynh & Feldt (1976).
 }
+\examples{
+# Stress scores of the same participants at three times
+Sigma <- cov(mindfulness[, c("pss_before", "pss_after", "pss_followup")])
+hf_epsilon(Sigma, n = nrow(mindfulness))
+}

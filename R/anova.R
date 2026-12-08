@@ -6,6 +6,10 @@
 #' @param Sigma A sample covariance matrix.
 #'
 #' @return The epsilon-hat sphericity correction factor.
+#' @examples
+#' # Stress scores of the same participants at three times
+#' Sigma <- cov(mindfulness[, c("pss_before", "pss_after", "pss_followup")])
+#' gg_epsilon(Sigma)
 #' @export
 gg_epsilon <- function(Sigma){
   
@@ -33,6 +37,10 @@ gg_epsilon <- function(Sigma){
 #' @param n The number of subjects.
 #'
 #' @return The epsilon-tilde sphericity correction factor.
+#' @examples
+#' # Stress scores of the same participants at three times
+#' Sigma <- cov(mindfulness[, c("pss_before", "pss_after", "pss_followup")])
+#' hf_epsilon(Sigma, n = nrow(mindfulness))
 #' @export
 hf_epsilon <- function(Sigma, n){
   
