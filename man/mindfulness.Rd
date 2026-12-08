@@ -18,7 +18,7 @@ Krusche A, Cyhlarova E, King S, Williams J MG (2012).
 \emph{Mindfulness online: a preliminary evaluation of the feasibility of a
 web-based mindfulness course and the impact on stress.}
 \emph{BMJ Open} 2:e000803.
-Raw data file retrieved from Dryad: \url{https://doi.org/10.5061/dryad.f4688}.
+Raw data file retrieved from Dryad: \doi{10.5061/dryad.f4688}.
 }
 \description{
 A small longitudinal data set ( \emph{n} = 100) that tracks perceived stress before

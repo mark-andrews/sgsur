@@ -282,7 +282,7 @@
 #' *Mindfulness online: a preliminary evaluation of the feasibility of a
 #' web-based mindfulness course and the impact on stress.*
 #' \emph{BMJ Open} 2:e000803.
-#' Raw data file retrieved from Dryad: <https://doi.org/10.5061/dryad.f4688>.
+#' Raw data file retrieved from Dryad: \doi{10.5061/dryad.f4688}.
 NULL
 
 
@@ -579,7 +579,7 @@ NULL
 #'    \item{height_tercile}{The tercile of the person's height.}
 #'    \item{age_tercile}{The tercile of the person's age.}
 #' }
-#' @source This data is a transformed version of data sets obtained from the \href{https://www.openlab.psu.edu/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
+#' @source This data is a transformed version of data sets obtained from the \href{https://www.openlab.psu.edu/datasets/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
 NULL
 
 
@@ -829,7 +829,7 @@ NULL
 #'   \item{year}{Observation year (constant \code{1952}).}
 #'   \item{lifeExp}{Life expectancy at birth (years).}
 #'   \item{pop}{Total population.}
-#'   \item{gdpPercap}{GDP per capita (US\$, inflation-adjusted).}
+#'   \item{gdpPercap}{GDP per capita (US$, inflation-adjusted).}
 #' }
 #'
 #' @details

@@ -13,7 +13,7 @@ A tibble with 140 rows and 6 variables:
 \item{year}{Observation year (constant \code{1952}).}
 \item{lifeExp}{Life expectancy at birth (years).}
 \item{pop}{Total population.}
-\item{gdpPercap}{GDP per capita (US\$, inflation-adjusted).}
+\item{gdpPercap}{GDP per capita (US$, inflation-adjusted).}
 }
 }
 \source{
