@@ -283,7 +283,7 @@
 #' web-based mindfulness course and the impact on stress.*
 #' \emph{BMJ Open} 2:e000803.
 #' Raw data file retrieved from Dryad: \doi{10.5061/dryad.f4688}.
-NULL
+"mindfulness"
 
 
 
@@ -316,7 +316,7 @@ NULL
 #'
 #' @seealso The \code{data-raw/wdi_panel.R} script in the source code of this
 #' package was used to download the data using the World Bank's API.
-NULL
+"wdi_panel"
 
 
 #' @title Personality risk factors for drug consumption
@@ -387,7 +387,7 @@ NULL
 #'   \href{https://link.springer.com/chapter/10.1007/978-3-319-55723-6_18}{here}.
 #'   The arXiv-ed preprint is available at
 #'   \href{https://arxiv.org/abs/1506.06297}{https://arxiv.org/abs/1506.06297}.
-NULL
+"drugriskfactors"
 
 
 
@@ -442,7 +442,7 @@ NULL
 #' @source The results of the YouGov poll are available in pdf form at
 #'   \href{https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/h5xr6v0nr4/VICEResults_170706_Drugs_16-24_W.pdf}{https://d25d2506sfb94s.cloudfront.net/cumulus_uploads/document/h5xr6v0nr4/VICEResults_170706_Drugs_16-24_W.pdf}.
 #'
-NULL
+"yougov17drugs"
 
 
 #' @title Scores from a Mathematics Placement Exam
@@ -457,7 +457,7 @@ NULL
 #' @source This data set is a subset of the `MathPlacement` data set in the \href{https://cran.r-project.org/package=Stat2Data}{`Stat2Data` R package}.
 #' Specifically, the `score` variable is the `PlcmtScore` variable from `MathPlacement`,
 #' with the 35 missing values removed.
-NULL
+"mathplacement"
 
 #' @title Reaction times from one condition of a keyboard typing experiment
 #' @description Participants in an experiment were tasked to type the words or
@@ -487,7 +487,7 @@ NULL
 #' @references
 #' \insertRef{behmer2017spatial}{sgsur}
 #' @source The original raw data are available on \href{https://github.com/CrumpLab/statistics/blob/master/data/exp1_BehmerCrumpAPP.csv}{GitHub} under a CC-BY-SA-4.0 licence. The published paper is available at \href{https://link.springer.com/article/10.3758/s13414-017-1389-3}{https://link.springer.com/article/10.3758/s13414-017-1389-3}.
-NULL
+"behmercrump_vis"
 
 #' @title Reaction times from two conditions of a keyboard typing experiment
 #' @description Participants in an experiment were tasked to type the words or
@@ -519,7 +519,7 @@ NULL
 #' @references
 #' \insertRef{behmer2017spatial}{sgsur}
 #' @source The original raw data are available on \href{https://github.com/CrumpLab/statistics/blob/master/data/exp1_BehmerCrumpAPP.csv}{GitHub} under a CC-BY-SA-4.0 licence. The published paper is available at \href{https://link.springer.com/article/10.3758/s13414-017-1389-3}{https://link.springer.com/article/10.3758/s13414-017-1389-3}.
-NULL
+"behmercrump"
 
 
 #' @title Category knowledge and change detection
@@ -558,7 +558,7 @@ NULL
 #' @references
 #'   \insertRef{pomiechowska2021nonverbal}{sgsur}
 #' @source The original raw data set is publicly available on the Open Science Framework at \href{https://osf.io/652cp/}{https://osf.io/652cp/}.
-NULL
+"catknowledge"
 
 
 #' Anthropometric data from US Army Personnel
@@ -580,7 +580,7 @@ NULL
 #'    \item{age_tercile}{The tercile of the person's age.}
 #' }
 #' @source This data is a transformed version of data sets obtained from the \href{https://www.openlab.psu.edu/datasets/ansur2/}{Anthropometric Survey of US Army Personnel (ANSUR 2 or ANSUR II)}.
-NULL
+"ansur"
 
 
 #' World Happiness Report 2024 Data
