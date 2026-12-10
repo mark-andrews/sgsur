@@ -11,6 +11,7 @@ Description: Datasets and functions used in the textbook by Andrews and
     and multilevel regression, analysis of variance, and plots for each.
 License: GPL (>= 3)
 URL: https://github.com/mark-andrews/sgsur
+BugReports: https://github.com/mark-andrews/sgsur/issues
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests: 
